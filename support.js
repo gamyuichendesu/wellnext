@@ -149,7 +149,33 @@
     if (!inst.props) inst.props = defaults;
     render();
     if (typeof inst.componentDidMount === 'function') inst.componentDidMount();
+    roleSwitch();
     window.addEventListener('beforeunload', () => { if (typeof inst.componentWillUnmount === 'function') inst.componentWillUnmount(); });
+  }
+
+
+  /* ---------- Role switcher (ลูกค้า / ร้านยา) ---------- */
+  function roleSwitch() {
+    try { if (window.self !== window.top) return; } catch (e) { return; }
+    const file = (location.pathname.split('/').pop() || '');
+    const role = /^P\d/.test(file) ? 'patient' : /^R\d/.test(file) ? 'pharmacy' : null;
+    try { if (role) localStorage.setItem('wn-last-' + role, file); } catch (e) {}
+    const last = (r, d) => { try { return localStorage.getItem('wn-last-' + r) || d; } catch (e) { return d; } };
+    const st = document.createElement('style');
+    st.textContent = '.wn-sw{position:fixed;top:13px;right:250px;z-index:2147483000;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(17,24,39,.88);box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;backdrop-filter:blur(6px)}' +
+      '.wn-sw a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}' +
+      '.wn-sw a:hover{color:#fff}.wn-sw a.on{background:#fff;color:#0b2a7a}.wn-sw .home{padding:0 10px}' +
+      'body.dc-device .wn-sw{top:24px;right:24px}@media (max-width:1100px){.wn-sw{top:auto;bottom:16px;right:16px}}' +
+      '@media (max-width:600px){.wn-sw,body.dc-device .wn-sw{top:auto;left:auto;transform:none;bottom:calc(76px + env(safe-area-inset-bottom));right:8px;opacity:.92}.wn-sw a{height:30px;padding:0 10px;font-size:12px}.wn-sw .lbl{display:none}}';
+    document.head.appendChild(st);
+    const nav = document.createElement('nav');
+    nav.className = 'wn-sw'; nav.setAttribute('aria-label', 'สลับมุมมองระบบ');
+    const ic = (d) => '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + d + '</svg>';
+    nav.innerHTML =
+      '<a class="home" href="index.html" title="หน้าเลือกระบบ" aria-label="หน้าเลือกระบบ">' + ic('<path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path>') + '</a>' +
+      '<a href="' + last('patient', 'P01-Login.dc.html') + '"' + (role === 'patient' ? ' class="on" aria-current="true"' : '') + '>' + ic('<rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path>') + '<span class="lbl">ลูกค้า</span><span class="lbl" style="opacity:.6;font-weight:400">/ ผู้ป่วย</span></a>' +
+      '<a href="' + last('pharmacy', 'R01-Login.dc.html') + '"' + (role === 'pharmacy' ? ' class="on" aria-current="true"' : '') + '>' + ic('<path d="M3 9l1-5h16l1 5"></path><path d="M4 9v11h16V9"></path><path d="M12 12v5M9.5 14.5h5"></path>') + '<span class="lbl">ร้านยา</span><span class="lbl" style="opacity:.6;font-weight:400">/ เภสัชกร</span></a>';
+    document.body.appendChild(nav);
   }
 
   window.DCLogic = DCLogic;
