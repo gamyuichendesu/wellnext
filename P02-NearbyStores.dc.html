@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — ร้านยาที่ให้บริการ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.tab{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:13px;color:#5b6577;padding:8px 2px;cursor:pointer;white-space:nowrap}
+.tabOn{color:#0b2a7a;font-weight:700;border-bottom-color:#0b2a7a}
+.st{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #e3e8f0;text-decoration:none;color:#111827}
+.mi{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#111827;text-decoration:none;font-size:14px}
+.mi:hover{background:#f5f7fb;color:#111827}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column;position:relative">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff;flex:0 0 auto">
+    <button class="hb" aria-label="เปิดเมนู" onClick="{{ openMenu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <span style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span>
+    <span style="flex:1"></span>
+    <button class="hb" aria-label="การแจ้งเตือน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"></path></svg></button>
+    <a class="hb" href="P07-Checkout.dc.html" aria-label="ตะกร้าสินค้า 1 รายการ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg><span style="position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:999px;background:#f59e0b;color:#111827;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">1</span></a>
+  </header>
+
+  <div style="flex:1;overflow-y:auto;padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="margin:0;font-size:19px">ร้านยาที่ให้บริการ</h1><span style="font-size:12px;color:#5b6577">{{ total }} ร้านในระยะ 10 กม.</span></div>
+    <div style="position:relative"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6577" stroke-width="2" aria-hidden="true" style="position:absolute;left:12px;top:13px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input aria-label="ค้นหาร้านยา" placeholder="ค้นหาชื่อร้านยา สาขา หรือจังหวัด" style="width:100%;box-sizing:border-box;height:42px;border:1px solid #c9d2e0;border-radius:10px;padding:0 12px 0 36px;font:inherit;font-size:13px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5b6577;gap:8px">
+      <span>วัดระยะจาก <b style="color:#111827">ตำแหน่งปัจจุบัน</b> <a href="P09-Profile.dc.html" style="font-weight:700">เปลี่ยน</a></span>
+      <label style="display:flex;align-items:center;gap:6px">เรียงตาม<select style="height:32px;border:1px solid #c9d2e0;border-radius:8px;font:inherit;font-size:12px;padding:0 6px"><option>ใกล้ที่สุด</option><option>ไกลที่สุด</option><option>ชื่อร้าน ก-ฮ</option><option>ร้านใหม่ล่าสุด</option></select></label>
+    </div>
+    <div style="display:flex;gap:16px;border-bottom:1px solid #e3e8f0" role="tablist">
+      <template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }} {{ t.n }}</button></template>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <template data-sc="for" list="{{ stores }}" as="s" hint-placeholder-count="5">
+        <a class="st" href="P03-StoreDetail.dc.html">
+          <span style="flex:0 0 32px;height:32px;border-radius:8px;background:#f1f4f9;display:flex;align-items:center;justify-content:center;color:#8a97ab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"></path></svg></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+            <span style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px;line-height:20px">{{ s.name }}</b><span style="font-size:12px;color:#5b6577;white-space:nowrap">{{ s.dist }} กม.</span></span>
+            <span style="font-size:12px;color:#5b6577;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.addr }}</span>
+            <span style="font-size:12px;color:#5b6577"><b style="color:{{ s.openFg }}">{{ s.openText }}</b> · {{ s.hours }}</span>
+            <span style="display:flex;justify-content:space-between;font-size:12px"><span style="color:{{ s.phFg }}">{{ s.phText }}</span><span style="color:#0b2a7a;font-weight:600">ดูร้าน ›</span></span>
+          </span>
+        </a>
+      </template>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5b6577"><span>แสดง {{ count }} จาก {{ total }} ร้าน</span><button style="height:36px;padding:0 12px;border:1px solid #c9d2e0;border-radius:8px;background:#fff;font:inherit;font-size:12px;font-weight:700;color:#0b2a7a;cursor:pointer">ดูอีก 6 ร้าน</button></div>
+  </div>
+
+  <template data-sc="if" value="{{ menu }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(17,24,39,.45);display:flex;z-index:5">
+      <nav aria-label="เมนูหลัก" style="width:300px;height:100%;background:#fff;box-sizing:border-box;padding:16px 14px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px;color:#0b2a7a">WellNext</b><button onClick="{{ closeMenu }}" aria-label="ปิดเมนู" style="width:36px;height:36px;border-radius:999px;border:1px solid #e3e8f0;background:#fff;cursor:pointer">✕</button></div>
+        <a href="P09-Profile.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:14px;padding:12px;margin:8px 0;text-decoration:none;color:#111827"><span style="width:44px;height:44px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">จุฑามาศ นิ่มคำ</b><span style="font-size:12px;color:#1d5fd6">ผู้ใช้งานทั่วไป</span><span style="font-size:11px;color:#5b6577">เวอร์ชัน 1.0.14</span></span>›</a>
+        <a class="mi" href="P01-Login.dc.html" style="background:#eaf1ff;color:#0b2a7a;font-weight:700">หน้าแรก</a>
+        <a class="mi" href="P04-ConsultForm.dc.html">ปรึกษาเภสัชกร</a>
+        <a class="mi" href="P02-NearbyStores.dc.html">ร้านยาใกล้ฉัน</a>
+        <a class="mi" href="P08-OrderTracking.dc.html">คำสั่งซื้อ <span style="min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box">14</span></a>
+        <a class="mi" href="P09-Profile.dc.html">โปรไฟล์ของฉัน</a>
+        <a class="mi" href="#">เสียงแจ้งเตือน</a>
+        <span style="height:1px;background:#e3e8f0;margin:8px 0"></span>
+        <a class="mi" href="P01-Login.dc.html" style="color:#be123c">ออกจากระบบ</a>
+      </nav>
+      <button aria-label="ปิดเมนู" onClick="{{ closeMenu }}" style="flex:1;background:none;border:0;cursor:pointer"></button>
+    </div>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { t: 'all', menu: false }; }
+renderVals() {
+const S = [
+  { name: 'สุขใจฟาร์มาซี สาขาลาดพร้าว 71', addr: '123/45 ถ.ลาดพร้าว แขวงวังทองหลาง กรุงเทพฯ', hours: 'ทุกวัน 08:00 - 22:00 น.', dist: 1.2, open: true, ph: true },
+  { name: 'บ้านยาเภสัช สาขาโชคชัย 4', addr: '58 ซ.โชคชัย 4 แขวงลาดพร้าว กรุงเทพฯ', hours: 'ทุกวัน 09:00 - 21:00 น.', dist: 2.8, open: false, ph: false },
+  { name: 'ร้านยาเพื่อนสุขภาพ สาขาเสนานิคม', addr: '9/1 ถ.พหลโยธิน แขวงเสนานิคม กรุงเทพฯ', hours: 'ทุกวัน 07:30 - 20:00 น.', dist: 4.5, open: false, ph: false },
+  { name: 'ฟาร์มาแคร์ 24 สาขารัชดา', addr: '200 ถ.รัชดาภิเษก แขวงดินแดง กรุงเทพฯ', hours: 'ทุกวัน 24 ชม.', dist: 6.1, open: false, ph: false },
+  { name: 'เวลเฮลท์ฟาร์มาซี สาขานวมินทร์', addr: '77 ถ.นวมินทร์ แขวงคลองกุ่ม กรุงเทพฯ', hours: 'ทุกวัน 08:00 - 20:00 น.', dist: 8.7, open: false, ph: false }
+];
+const t = this.state.t;
+const list = S.filter(s => t === 'all' || (t === 'open' && s.open) || (t === 'ph' && s.ph && s.open));
+return {
+  total: 12, count: list.length,
+  tabs: [['all','ทุกร้าน',12],['open','เปิดอยู่ตอนนี้',1],['ph','ปรึกษาได้ตอนนี้',1]].map(([id, label, n]) => ({ label, n, on: t === id, cls: t === id ? 'tab tabOn' : 'tab', pick: () => this.setState({ t: id }) })),
+  stores: list.map(s => ({ ...s, dist: s.dist.toFixed(1), openText: s.open ? 'เปิดอยู่' : 'ปิดอยู่ตอนนี้', openFg: s.open ? '#15803d' : '#5b6577', phText: s.ph ? 'เภสัชกรออนไลน์ · ปรึกษาได้' : 'ไม่มีเภสัชกรออนไลน์', phFg: s.ph ? '#1b44a8' : '#5b6577' })),
+  menu: this.state.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false })
+};
+}
+}
+</script>
+</body>
+</html>

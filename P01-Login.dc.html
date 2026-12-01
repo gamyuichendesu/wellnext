@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — หน้าแรกและเข้าสู่ระบบ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b2a7a}a:hover{color:#1d5fd6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box;width:100%}
+.bp{background:#0b2a7a;color:#fff}.bp:hover{background:#1b44a8;color:#fff}
+.bdis{background:#e3e8f0;color:#5b6577}
+.in{height:46px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:999px;padding:0 16px;font:inherit;font-size:14px;color:#111827;background:#fff;width:100%}
+.lb{font-size:13px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:6px}
+.box{width:40px;height:44px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:8px;text-align:center;font:inherit;font-size:18px;font-weight:700}
+.link{background:none;border:0;font:inherit;font-weight:700;color:#0b2a7a;text-decoration:underline;cursor:pointer;padding:6px;min-height:40px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#5b6577}
+.foot a{color:#5b6577}
+.svc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 8px}
+.faq{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#0b2a7a;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700}
+.card{background:#fff;border-radius:28px;box-shadow:0 12px 32px rgba(15,23,42,0.18);padding:28px 22px;display:flex;flex-direction:column;gap:16px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+
+  <template data-sc="if" value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;overflow-y:auto">
+      <div style="background:linear-gradient(180deg,#0b2a7a 0%,#1d5fd6 55%,#f5f7fb 100%);padding:0 0 28px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.15)">
+          <span class="logo"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span>
+          <div style="display:flex;gap:6px;align-items:center">
+            <a href="P02-NearbyStores.dc.html" style="color:#fff;font-size:13px;padding:8px">ร้านยา</a>
+            <button onClick="{{ goRegister }}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:none;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer">สมัคร</button>
+            <button onClick="{{ goLogin }}" style="height:34px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#0b2a7a;font:inherit;font-size:13px;font-weight:700;cursor:pointer">เข้าสู่ระบบ</button>
+          </div>
+        </div>
+        <div style="padding:36px 22px 0;text-align:center;color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center">
+          <h1 style="margin:0;font-size:26px;line-height:36px">ปรึกษาเภสัชกรออนไลน์</h1>
+          <span style="font-size:15px;font-weight:600">ปลอดภัย ได้มาตรฐาน เภสัชกรพร้อมดูแลคุณ</span>
+          <button onClick="{{ goLogin }}" style="margin-top:18px;height:52px;padding:0 28px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"></path></svg>เริ่มปรึกษาเภสัชกร</button>
+        </div>
+      </div>
+      <section style="padding:8px 18px 18px;display:flex;flex-direction:column;gap:4px">
+        <h2 style="margin:0 0 6px;text-align:center;font-size:17px;color:#0b2a7a">บริการของเรา</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <div class="svc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b2a7a" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="11" rx="2"></rect><path d="M7 19h10l4 2V9"></path></svg><b style="font-size:14px;color:#0b2a7a">ปรึกษาอาการเจ็บป่วย</b><span style="font-size:12px;color:#5b6577">อธิบายอาการและรับคำแนะนำจากเภสัชกร</span></div>
+          <div class="svc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b2a7a" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-40 12 12)"></rect></svg><b style="font-size:14px;color:#0b2a7a">จัดยาโดยเภสัชกร</b><span style="font-size:12px;color:#5b6577">เภสัชกรจัดยาให้ตามความเหมาะสม</span></div>
+          <div class="svc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b2a7a" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="M9 17h6l-3-7h-4M15 7h3l2 5"></path></svg><b style="font-size:14px;color:#0b2a7a">จัดส่งยาถึงบ้าน</b><span style="font-size:12px;color:#5b6577">จัดส่งให้คุณอย่างรวดเร็วและปลอดภัย</span></div>
+          <div class="svc"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b2a7a" stroke-width="1.8" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6"></path></svg><b style="font-size:14px;color:#0b2a7a">รับยาที่ร้าน</b><span style="font-size:12px;color:#5b6577">เลือกรับยาที่ร้านใกล้บ้านคุณ</span></div>
+        </div>
+      </section>
+      <section style="padding:0 18px 20px;display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;text-align:center;font-size:17px;color:#0b2a7a">คำถามที่พบบ่อย</h2>
+        <span style="text-align:center;font-size:12px;color:#5b6577;margin-bottom:4px">เรื่องที่ควรรู้ก่อนเริ่มปรึกษาเภสัชกรออนไลน์และสั่งยาส่งถึงบ้าน</span>
+        <template data-sc="for" list="{{ faqs }}" as="q" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;background:#fff;border:1px solid #e3e8f0;border-radius:14px">
+            <button class="faq" style="border:0" aria-expanded="{{ q.open }}" onClick="{{ q.toggle }}">{{ q.q }}<span aria-hidden="true">{{ q.icon }}</span></button>
+            <template data-sc="if" value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 14px 12px;font-size:13px;line-height:21px;color:#5b6577">{{ q.a }}</p></template>
+          </div>
+        </template>
+        <div class="foot" style="margin-top:14px"><span>© 2026 WellNext Telepharmacy</span><span><a href="#">การแจ้งการประมวลผลข้อมูลส่วนบุคคล</a> · <a href="#">นโยบายการใช้คุกกี้</a></span></div>
+      </section>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{ isAuth }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow-y:auto;background:linear-gradient(180deg,#0b2a7a 0 150px,#f5f7fb 150px)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-size:12px">
+        <button onClick="{{ goHome }}" aria-label="กลับหน้าแรก" style="background:none;border:0;color:#fff;cursor:pointer;min-height:40px;font:inherit">← หน้าแรก</button>
+        <template data-sc="if" value="{{ isRegister }}" hint-placeholder-val="{{ false }}"><span>มีบัญชีผู้ใช้งานแล้ว ? <button class="link" style="color:#fff" onClick="{{ goLogin }}">เข้าสู่ระบบ</button></span></template>
+      </div>
+      <div style="display:flex;justify-content:center;padding:4px 0 26px"><span class="logo" style="font-size:24px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span></div>
+      <div style="padding:0 16px 20px;display:flex;flex-direction:column;gap:18px">
+
+        <template data-sc="if" value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+          <div class="card" style="align-items:center;text-align:center">
+            <h1 style="margin:0;font-size:24px;color:#0b2a7a">LOGIN</h1>
+            <span style="font-size:13px;color:#5b6577">เข้าสู่ระบบเพื่อใช้งาน WellNext</span>
+            <div style="display:flex;width:100%;border:1px solid #c9d2e0;border-radius:999px;overflow:hidden;background:#f5f7fb"><span style="display:flex;align-items:center;padding:0 14px;font-weight:600;border-right:1px solid #c9d2e0">+66</span><input aria-label="เบอร์มือถือ" placeholder="กรุณากรอกเบอร์มือถือ" style="flex:1;height:46px;border:0;background:none;font:inherit;font-size:14px;padding:0 14px;min-width:0"></div>
+            <button class="btn bp" onClick="{{ goOtp }}">เข้าสู่ระบบด้วย OTP</button>
+            <span style="font-size:13px;color:#5b6577">ไม่มีบัญชีผู้ใช้ใหม่? <button class="link" onClick="{{ goRegister }}">สมัครสมาชิก</button></span>
+          </div>
+        </template>
+
+        <template data-sc="if" value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+          <div class="card">
+            <div style="text-align:center;display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:24px;color:#0b2a7a">REGISTER</h1><span style="font-size:13px;color:#5b6577">กรุณากรอกรายละเอียดของคุณเพื่อสร้างและเริ่มต้นใช้งาน</span></div>
+            <div class="f"><span class="lb">คำนำหน้า และชื่อ <b style="color:#be123c">*</b></span><div style="display:flex;gap:6px"><select class="in" aria-label="คำนำหน้า" style="flex:0 0 96px"><option>เลือก</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select><input class="in" aria-label="ชื่อ" placeholder="กรุณากรอก"></div></div>
+            <label class="f"><span class="lb">นามสกุล <b style="color:#be123c">*</b></span><input class="in" placeholder="กรุณากรอก"></label>
+            <label class="f"><span class="lb">เลขบัตรประชาชน <b style="color:#be123c">*</b></span><input class="in" inputmode="numeric" placeholder="กรุณากรอก"></label>
+            <label class="f"><span class="lb">เพศ <b style="color:#be123c">*</b></span><select class="in"><option></option><option>หญิง</option><option>ชาย</option><option>ไม่ระบุ</option></select></label>
+            <label class="f"><span class="lb">วัน/เดือน/ปีเกิด <b style="color:#be123c">*</b></span><input class="in" type="date"></label>
+            <label class="f"><span class="lb">เบอร์โทรศัพท์ <b style="color:#be123c">*</b></span><input class="in" inputmode="tel" placeholder="กรุณากรอก"></label>
+            <button class="btn bp" onClick="{{ goOtp }}">ลงทะเบียน</button>
+          </div>
+        </template>
+
+        <template data-sc="if" value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+          <div class="card" style="align-items:center;text-align:center">
+            <h1 style="margin:0;font-size:24px;color:#0b2a7a">ใส่รหัส OTP</h1>
+            <span style="font-size:13px;color:#5b6577">ส่งรหัส OTP ไปที่ ********26 แล้ว</span>
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px">รหัสอ้างอิง (Ref)</span><b style="font-size:18px;letter-spacing:.1em">5HVG</b><span style="font-size:12px;color:#5b6577">ตรวจให้ตรงกับใน SMS ก่อนกรอก</span></div>
+            <div style="display:flex;gap:6px" role="group" aria-label="รหัส OTP 6 หลัก"><input class="box" aria-label="หลัก 1"><input class="box" aria-label="หลัก 2"><input class="box" aria-label="หลัก 3"><input class="box" aria-label="หลัก 4"><input class="box" aria-label="หลัก 5"><input class="box" aria-label="หลัก 6"></div>
+            <span style="font-size:13px;color:#5b6577">{{ resendText }} <b style="color:#c2410c">{{ timer }}</b></span>
+            <button class="btn bp" onClick="{{ goPin }}">ตรวจสอบรหัส</button>
+          </div>
+        </template>
+
+        <template data-sc="if" value="{{ isPin }}" hint-placeholder-val="{{ false }}">
+          <div class="card" style="align-items:center;text-align:center">
+            <h1 style="margin:0;font-size:24px;color:#0b2a7a">PIN</h1>
+            <span style="font-size:13px;color:#5b6577">กรอกรหัสผ่าน 6 หลัก สำหรับการเข้าสู่ระบบ</span>
+            <div style="display:flex;gap:6px" role="group" aria-label="PIN 6 หลัก"><input class="box" type="password" aria-label="หลัก 1" style="border-color:#1d5fd6"><input class="box" type="password" aria-label="หลัก 2"><input class="box" type="password" aria-label="หลัก 3"><input class="box" type="password" aria-label="หลัก 4"><input class="box" type="password" aria-label="หลัก 5"><input class="box" type="password" aria-label="หลัก 6"></div>
+            <a class="btn bp" href="P02-NearbyStores.dc.html">ยืนยัน</a>
+            <span style="height:1px;background:#e3e8f0;width:100%"></span>
+            <button class="link" style="text-decoration:none">ลืมรหัส PIN?</button>
+          </div>
+        </template>
+
+        <div class="foot"><a href="#">คู่มือการใช้งาน</a><a href="#">ข้อกำหนดการใช้บริการ และ นโยบายความเป็นส่วนตัว</a><span>เวอร์ชัน 1.0.14</span></div>
+      </div>
+    </div>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 'home', sec: 59, faq: 0 }; }
+componentWillUnmount(){ clearInterval(this.t); }
+startTimer(){ clearInterval(this.t); this.setState({ sec: 59 }); this.t = setInterval(() => { const s = Math.max(0, this.state.sec - 1); this.setState({ sec: s }); if (!s) clearInterval(this.t); }, 1000); }
+renderVals() {
+const st = this.state, s = st.step;
+const F = [
+  ['ปรึกษาเภสัชกรออนไลน์คืออะไร ใช้งานอย่างไร', 'สมัครสมาชิกแล้วกด “เริ่มปรึกษาเภสัชกร” ระบบจะจับคู่คุณกับเภสัชกรของร้านยาที่ใกล้และพร้อมให้บริการ จากนั้นพูดคุยผ่านแชทหรือวิดีโอคอลได้ทันที เภสัชกรจะแนะนำการใช้ยาและจ่ายยาให้ตามอาการ'],
+  ['มีค่าใช้จ่ายอย่างไร', '[คำตอบจากทีมธุรกิจ — ค่าปรึกษา ค่ายา ค่าจัดส่ง]'],
+  ['รับยาได้ทางไหนบ้าง', 'เลือกได้ 2 ทาง: จัดส่งถึงบ้าน หรือนัดรับยาที่ร้าน (เลือกวันเข้ารับได้ไม่เกิน 7 วัน)'],
+  ['ให้บริการเวลาไหนบ้าง', 'ตามเวลาเปิด-ปิดของร้านยาแต่ละร้าน ดูได้ที่เมนูร้านยาใกล้ฉัน'],
+  ['ข้อมูลสุขภาพและการสนทนาปลอดภัยแค่ไหน', '[คำตอบจากทีมกฎหมาย / PDPA]'],
+  ['ชำระเงินได้ด้วยวิธีใด', 'QR พร้อมเพย์'],
+];
+return {
+  isHome: s === 'home', isAuth: s !== 'home', isLogin: s === 'login', isRegister: s === 'register', isOtp: s === 'otp', isPin: s === 'pin',
+  goHome: () => this.setState({ step: 'home' }), goLogin: () => this.setState({ step: 'login' }), goRegister: () => this.setState({ step: 'register' }),
+  goOtp: () => { this.setState({ step: 'otp' }); this.startTimer(); }, goPin: () => { clearInterval(this.t); this.setState({ step: 'pin' }); },
+  timer: st.sec + 's', resendText: st.sec ? 'ส่งรหัสอีกครั้งใน' : 'ส่งรหัสอีกครั้งได้แล้ว',
+  faqs: F.map(([q, a], i) => ({ q, a, open: st.faq === i, icon: st.faq === i ? '︿' : '﹀', toggle: () => this.setState({ faq: st.faq === i ? -1 : i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext for Pharmacy — เพิ่มสาขาใหม่</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:10px;color:#dbe6ff;text-decoration:none;font-size:14px;font-weight:500;border:0;background:none;font-family:inherit;cursor:pointer;width:100%;text-align:left;box-sizing:border-box}
+.nav:hover{background:#1b44a8;color:#fff}
+.navOn{background:#1b44a8;color:#fff;font-weight:700}
+.cnt{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.bp{background:#0b2a7a;color:#fff}.bp:hover{background:#1b44a8;color:#fff}
+.bb{background:#1d5fd6;color:#fff}.bb:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#0b2a7a;border:1px solid #c9d2e0}.bs:hover{background:#eaf1ff;color:#0b2a7a}
+.bd{background:#fff;color:#be123c;border:1px solid #fecdd3}.bd:hover{background:#fff0f2}
+.bg{background:#15803d;color:#fff}
+.bdis{background:#c9d2e0;color:#fff;cursor:not-allowed}
+.in{min-height:40px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;color:#111827;background:#fff;width:100%}
+.lb{font-size:12px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,0.06)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#5b6577}
+.chip{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5b6577;cursor:pointer}
+.chipOn{background:#0b2a7a;color:#fff}
+th{font-size:12px;font-weight:600;color:#5b6577;text-align:left;padding:12px 14px;background:#f5f7fb;white-space:nowrap}
+td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:middle}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.dlg{width:100%;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,0.25);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
+.x{width:36px;height:36px;border-radius:999px;border:0;background:#f1f4f9;cursor:pointer;font-size:14px}
+.ic{width:36px;height:36px;border-radius:10px;border:1px solid #e3e8f0;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#0b2a7a}
+
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;display:flex;flex-wrap:wrap;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827">
+<aside style="flex:1 1 248px;max-width:100%;background:#0b2a7a;color:#fff;padding:18px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 18px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg><span style="font-size:19px;font-weight:700">WellNext</span></div>
+<a class="nav" href="R03-ChatRoom.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"></path></svg>ห้องแชท<span class="cnt">1</span></a>
+<a class="nav" href="R04-Pickup.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 016 0"></path></svg>รับยาที่ร้าน</a>
+<a class="nav" href="R05-Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path></svg>คลังยา</a>
+<a class="nav" href="R06-QueueHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>ประวัติคิวปรึกษา</a>
+<a class="nav" href="R07-DispenseHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>ประวัติการจ่ายยา</a>
+<a class="nav" href="R08-Admin.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>จัดการผู้ใช้งาน</a>
+<a class="nav navOn" href="R08-Admin.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6"></path></svg>จัดการสาขาร้านยา</a>
+<a class="nav" href="R09-Overview.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>ภาพรวมทุกสาขา</a>
+<span style="flex:1;min-height:24px"></span>
+<div style="background:#123a96;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center"><span style="width:32px;height:32px;border-radius:8px;background:#1b44a8;display:flex;align-items:center;justify-content:center">+</span><b style="font-size:14px">WellNext for Pharmacy</b><span style="font-size:11px;color:#c7d6f5">ระบบบริหารจัดการร้านขายยา<br>เวอร์ชัน 1.0.14</span></div>
+</aside>
+<div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:10px;padding:10px 20px;background:#fff;border-bottom:1px solid #e3e8f0;flex-wrap:wrap">
+<button class="ic" aria-label="ย่อ/ขยายเมนู" style="border:0">≡</button>
+<span style="font-size:13px;color:#5b6577">สถานะ:</span>
+<div style="position:relative"><button onClick="{{ toggleStatus }}" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;font:inherit;font-size:13px;font-weight:700;cursor:pointer" aria-expanded="{{ statusOpen }}">● {{ statusLabel }} ▾</button>
+<template data-sc="if" value="{{ statusOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:40px;left:0;width:220px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,0.18);padding:6px;z-index:30;display:flex;flex-direction:column">
+<button onClick="{{ setReady }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#15803d;font-size:13px">● พร้อมรับคิว</b></button>
+<button onClick="{{ setBreak }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#c2410c;font-size:13px">● พักเบรก</b><br><span style="font-size:11px;color:#5b6577">ห้องที่คุยอยู่ยังคุยต่อได้</span></button>
+<button onClick="{{ setClosed }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#be123c;font-size:13px">● ปิดร้านชั่วคราว</b><br><span style="font-size:11px;color:#5b6577">ทั้งร้าน ไม่รับคิวใหม่</span></button>
+</div></template></div>
+<span class="badge" style="background:#f1f4f9;color:#111827;height:30px">คิว 0</span>
+<span style="flex:1"></span>
+<a href="R01-Login.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:999px;padding:4px 14px 4px 4px;text-decoration:none;color:#111827"><span style="width:32px;height:32px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="display:flex;flex-direction:column;line-height:16px"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">ผู้ดูแลร้านยา</span></span> ▾</a>
+</header>
+<main style="flex:1;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;max-width:1200px;width:100%">
+ <div><h1 style="margin:0;font-size:26px">เพิ่มสาขาใหม่</h1><span style="font-size:13px;color:#5b6577">กรอกข้อมูลสาขาเพื่อใช้งานบนแพลตฟอร์ม WellNext</span></div>
+ <ol class="card" style="list-style:none;margin:0;padding:14px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap" aria-label="ขั้นตอน">
+  <template data-sc="for" list="{{ steps }}" as="s" hint-placeholder-count="5"><li style="display:flex;align-items:center;gap:8px;flex:1 1 150px" aria-current="{{ s.cur }}"><span style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:{{ s.bg }};color:{{ s.fg }};flex:0 0 32px">{{ s.mk }}</span><span style="display:flex;flex-direction:column;font-size:11px;line-height:15px"><span style="color:#5b6577">ขั้นตอนที่ {{ s.n }}</span><b style="font-size:12px">{{ s.label }}</b></span><span style="flex:1;height:2px;background:{{ s.line }};min-width:20px"></span></li></template>
+ </ol>
+ <section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+  <div><span style="font-size:12px;color:#1d5fd6;font-weight:700">ขั้นตอนที่ {{ n }}</span><h2 style="margin:2px 0 0;font-size:20px">{{ title }}</h2><span style="font-size:12px;color:#5b6577">{{ sub }}</span></div>
+
+  <template data-sc="if" value="{{ is1 }}" hint-placeholder-val="{{ true }}">
+   <b style="font-size:14px">1. ข้อมูลทั่วไป</b>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+    <label class="f"><span class="lb">ชื่อร้าน (ภาษาไทย) *</span><input class="in" placeholder="กรอกชื่อร้าน"><span style="font-size:11px;color:#5b6577">ใช้แสดงต่อผู้ใช้งานและในเอกสาร</span></label>
+    <label class="f"><span class="lb">ชื่อร้าน (ภาษาอังกฤษ) *</span><input class="in" placeholder="กรอกชื่อร้าน"></label>
+    <label class="f" style="grid-column:1/-1"><span class="lb">เลขที่ใบอนุญาต *</span><input class="in" placeholder="กรอกเลขที่ใบอนุญาต"><span style="font-size:11px;color:#5b6577">กรอกตามที่ปรากฏบนใบอนุญาตขายยาจาก อย. เช่น กท 1/2569</span></label>
+    <label class="f"><span class="lb">ชื่อสาขา</span><input class="in" placeholder="กรอกชื่อสาขา"></label>
+    <label class="f"><span class="lb">รหัสสาขา</span><input class="in" placeholder="กรอกรหัสสาขา"></label>
+    <label class="f"><span class="lb">เบอร์โทรร้านยา (ที่สามารถติดต่อได้) *</span><input class="in" placeholder="กรอกเบอร์โทรร้านยา"></label>
+    <label class="f"><span class="lb">เบอร์ติดต่อร้านยา *</span><input class="in" placeholder="กรอกเบอร์ติดต่อร้านยา"></label>
+    <label class="f" style="grid-column:1/-1"><span class="lb">อีเมล</span><input class="in" type="email" placeholder="กรอกอีเมล"></label>
+   </div>
+   <b style="font-size:14px">2. เวลาเปิด - ปิดร้าน</b><span style="font-size:12px;color:#5b6577">เลือกรูปแบบเวลาทำการ</span>
+   <div style="display:flex;flex-direction:column;gap:8px" role="radiogroup" aria-label="รูปแบบเวลาทำการ"><template data-sc="for" list="{{ hourOpts }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="display:flex;gap:12px;align-items:center;text-align:left;border:1px solid {{ o.bd }};background:{{ o.bg }};border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer"><span style="width:18px;height:18px;border-radius:999px;border:2px solid {{ o.ring }};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:999px;background:{{ o.dot }}"></span></span><span><b style="font-size:13px">{{ o.label }}</b><br><span style="font-size:11px;color:#5b6577">{{ o.desc }}</span></span></button></template></div>
+   <template data-sc="if" value="{{ sameTime }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;align-items:center"><input class="in" type="time" value="08:00" aria-label="เวลาเปิด" style="width:140px">–<input class="in" type="time" value="22:00" aria-label="เวลาปิด" style="width:140px"></div></template>
+   <b style="font-size:14px">3. รูปร้าน / โลโก้ร้านยา</b>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px"><div class="f"><span class="lb">รูปหน้าร้าน (ถ้ามี)</span><div style="border:1px dashed #c9d2e0;border-radius:12px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#5b6577"><b style="color:#1d5fd6">⇪ อัปโหลดรูปภาพ</b>รองรับไฟล์ JPG, PNG (ไม่เกิน 2 MB)</div></div><div class="f"><span class="lb">รูปโลโก้ร้าน (ถ้ามี)</span><div style="border:1px dashed #c9d2e0;border-radius:12px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#5b6577"><b style="color:#1d5fd6">⇪ อัปโหลดรูปภาพ</b>รองรับไฟล์ JPG, PNG (ไม่เกิน 2 MB)</div></div></div>
+  </template>
+
+  <template data-sc="if" value="{{ is2 }}" hint-placeholder-val="{{ false }}">
+   <label class="f"><span class="lb">ที่อยู่ *</span><input class="in" value="75/1 หมู่ 13"></label>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><label class="f"><span class="lb">จังหวัด</span><select class="in"><option>จันทบุรี</option></select></label><label class="f"><span class="lb">เขต / อำเภอ</span><select class="in"><option>แก่งหางแมว</option></select></label><label class="f"><span class="lb">ตำบล / แขวง</span><select class="in"><option>ขุนซ่อง</option></select></label><label class="f"><span class="lb">รหัสไปรษณีย์</span><input class="in" value="22160"></label></div>
+   <span class="lb">ค้นหาตำแหน่งร้านบนแผนที่ *</span><input class="in" placeholder="ค้นหาสถานที่ อาคาร หรือที่อยู่">
+   <div role="img" aria-label="แผนที่ตำแหน่งร้าน" style="height:280px;border-radius:12px;background:#dfeaf3;position:relative;overflow:hidden;border:1px solid #e3e8f0"><div style="position:absolute;left:-10%;top:20%;width:60%;height:70%;background:#e9efe6;border-radius:40%"></div><div style="position:absolute;right:-5%;top:10%;width:55%;height:80%;background:#e9efe6;border-radius:45%"></div><svg width="34" height="40" viewBox="0 0 24 28" aria-hidden="true" style="position:absolute;left:62%;top:40%"><path d="M12 27s-9-8-9-15a9 9 0 0118 0c0 7-9 15-9 15z" fill="#0b2a7a"></path><circle cx="12" cy="12" r="3.5" fill="#fff"></circle></svg><span style="position:absolute;left:10px;bottom:10px;background:#fff;border-radius:8px;padding:4px 10px;font-size:11px">ดาวเทียม</span></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #e3e8f0;border-radius:12px;padding:10px 14px;font-size:13px;gap:10px;flex-wrap:wrap"><span><b style="color:#15803d">✓</b> 75/1 หมู่ 13 ตำบลขุนซ่อง อำเภอแก่งหางแมว จังหวัดจันทบุรี 22160</span><button class="btn bp" style="min-height:32px">ใช้ตำแหน่งนี้</button></div>
+   <a href="#" style="font-size:12px">ที่อยู่ไม่ถูกต้อง? แจ้งให้เราแก้ไข</a>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><label class="f"><span class="lb">ละติจูด (Latitude)</span><input class="in" value="13.015858383259435"></label><label class="f"><span class="lb">ลองจิจูด (Longitude)</span><input class="in" value="102.00730514286107"></label></div>
+  </template>
+
+  <template data-sc="if" value="{{ is3 }}" hint-placeholder-val="{{ false }}">
+   <b style="font-size:14px">ข้อมูลผู้ติดต่อร้าน / สาขา</b>
+   <div style="display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">คำนำหน้า</span><select class="in"><option></option></select></label><label class="f"><span class="lb">ชื่อ ผู้ติดต่อร้าน / สาขา *</span><input class="in" placeholder="กรอกชื่อ"></label><label class="f"><span class="lb">นามสกุล ผู้ติดต่อร้าน / สาขา *</span><input class="in" placeholder="กรอกนามสกุล"></label><label class="f"><span class="lb">เลขบัตรประชาชน *</span><input class="in" placeholder="กรอกหมายเลขบัตรประชาชน"></label></div>
+   <label class="f"><span class="lb">เบอร์โทรผู้ติดต่อ (ที่สามารถติดต่อได้) *</span><input class="in" placeholder="กรอกหมายเลขโทรศัพท์"></label>
+   <b style="font-size:14px">นิติบุคคล</b>
+   <div style="display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">คำนำหน้า</span><select class="in"><option></option></select></label><label class="f"><span class="lb">ชื่อ นิติบุคคล</span><input class="in" placeholder="กรอกชื่อ"></label><label class="f"><span class="lb">เลขนิติบุคคล</span><input class="in" placeholder="กรอกหมายเลขนิติบุคคล"></label></div>
+   <b style="font-size:14px">ข้อมูลผู้ดำเนินกิจการ</b>
+   <div style="display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">คำนำหน้า *</span><select class="in"><option></option></select></label><label class="f"><span class="lb">ชื่อ ผู้ดำเนินกิจการ *</span><input class="in" placeholder="กรอกชื่อ"></label><label class="f"><span class="lb">นามสกุล ผู้ดำเนินกิจการ *</span><input class="in" placeholder="กรอกนามสกุล"></label><label class="f"><span class="lb">เลขบัตรประชาชน *</span><input class="in" placeholder="กรอกหมายเลขบัตรประชาชน"></label></div>
+  </template>
+
+  <template data-sc="if" value="{{ is4 }}" hint-placeholder-val="{{ false }}">
+   <b style="font-size:14px">ข้อมูลผู้รับอนุญาต</b>
+   <div style="display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">คำนำหน้า *</span><select class="in"><option></option></select></label><label class="f"><span class="lb">ชื่อ ผู้รับอนุญาต *</span><input class="in" placeholder="กรอกชื่อ"></label><label class="f"><span class="lb">นามสกุล ผู้รับอนุญาต *</span><input class="in" placeholder="กรอกนามสกุล"></label><label class="f"><span class="lb">เลขบัตรประชาชน *</span><input class="in" placeholder="กรอกหมายเลขบัตรประชาชน"></label></div>
+   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">เลขใบอนุญาต (ตัวอักษรไทย) *</span><input class="in" placeholder="เช่น ขบนน"></label><label class="f"><span class="lb">เลขที่ *</span><input class="in" placeholder="เช่น 00218"></label><label class="f"><span class="lb">ปี พ.ศ. *</span><input class="in" placeholder="เช่น 2569"></label><label class="f"><span class="lb">วันหมดอายุ *</span><input class="in" type="date"></label></div>
+   <b style="font-size:14px">ข้อมูลผู้มีหน้าที่ปฏิบัติการ</b>
+   <div style="display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:12px"><label class="f"><span class="lb">คำนำหน้า *</span><select class="in"><option></option></select></label><label class="f"><span class="lb">ชื่อ *</span><input class="in" placeholder="กรอกชื่อ"></label><label class="f"><span class="lb">นามสกุล *</span><input class="in" placeholder="กรอกนามสกุล"></label><label class="f"><span class="lb">เลขบัตรประชาชน *</span><input class="in" placeholder="กรอกหมายเลขบัตรประชาชน"></label></div>
+   <label class="f"><span class="lb">เลขใบประกอบวิชาชีพ *</span><input class="in" placeholder="เช่น 00051259"><span style="font-size:11px;color:#5b6577">กรอกเฉพาะตัวเลข — ระบบจะเติมคำนำหน้าให้อัตโนมัติ</span></label>
+  </template>
+
+  <template data-sc="if" value="{{ is5 }}" hint-placeholder-val="{{ false }}">
+   <template data-sc="for" list="{{ review }}" as="r" hint-placeholder-count="4"><div style="border:1px solid #e3e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">{{ r.t }}</b><button onClick="{{ r.go }}" style="background:none;border:0;color:#1d5fd6;font:inherit;font-size:12px;cursor:pointer">แก้ไข</button></div><template data-sc="for" list="{{ r.rows }}" as="x" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:220px 1fr;font-size:12px"><span style="color:#5b6577">{{ x.k }}</span><span>{{ x.v }}</span></div></template></div></template>
+  </template>
+  <template data-sc="if" value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:30px;display:flex;flex-direction:column;gap:10px;align-items:center"><span style="width:72px;height:72px;border-radius:999px;background:#e9f9ef;color:#15803d;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span><b style="font-size:18px">ส่งคำขอเพิ่มสาขาแล้ว</b><span style="font-size:13px;color:#5b6577">สถานะสาขาจะเป็น “รอดำเนินการ” จนกว่าทีมงานตรวจสอบเอกสารเสร็จ</span><a class="btn bp" href="R08-Admin.dc.html">กลับไปจัดการสาขา</a></div></template>
+ </section>
+ <template data-sc="if" value="{{ showNav }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between"><button class="btn bs" onClick="{{ prev }}">‹ ย้อนกลับ</button><button class="btn bp" onClick="{{ next }}">{{ nextLabel }} ›</button></div></template>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+statusVals(){ const s = this.state.status || 'ready'; return { statusOpen: !!this.state.sOpen, statusLabel: { ready: 'ออนไลน์', brk: 'พักเบรก', closed: 'ปิดร้านชั่วคราว' }[s], toggleStatus: () => this.setState({ sOpen: !this.state.sOpen }), setReady: () => this.setState({ status: 'ready', sOpen: false }), setBreak: () => this.setState({ status: 'brk', sOpen: false }), setClosed: () => this.setState({ status: 'closed', sOpen: false }) }; }
+
+constructor(p){ super(p); this.state = { s: 1, h: 0 }; }
+renderVals() {
+const s = this.state.s, h = this.state.h;
+const L = [['ข้อมูลร้านยา','กรอกข้อมูลทั่วไปของร้าน เวลาเปิด-ปิด และรูปภาพ'],['ตำแหน่งที่ตั้งร้านยา','ระบุที่อยู่และปักหมุดตำแหน่งของร้านยา เพื่อให้ผู้ใช้ค้นหาและเดินทางมาร้านได้อย่างถูกต้อง'],['ผู้ติดต่อและผู้ดำเนินกิจการ','กรอกข้อมูลผู้ติดต่อ นิติบุคคล และผู้ดำเนินกิจการ เพื่อใช้สำหรับยืนยันตัวตนและการติดต่อประสานงานร้านยา'],['ข้อมูลใบอนุญาต','ระบุข้อมูลผู้รับอนุญาตและผู้มีหน้าที่ปฏิบัติการ เพื่อใช้ในการยืนยันคุณสมบัติและใบอนุญาตประกอบกิจการร้านยา'],['ตรวจสอบข้อมูล','ตรวจสอบข้อมูลทั้งหมดก่อนยืนยันการเพิ่มสาขา']];
+const H = [['เปิดบริการ 24 ชั่วโมง','ร้านเปิดตลอด 24 ชั่วโมง ทุกวัน'],['ใช้เวลาเดียวกันทุกวัน','เปิด-ปิดเวลาเดียวกัน ทุกวัน'],['วันธรรมดา / เสาร์-อาทิตย์','กำหนดเวลาแยก จันทร์-ศุกร์ และ เสาร์-อาทิตย์'],['กำหนดเอง','กำหนดเวลาแยกในแต่ละวัน']];
+const kv = (a) => a.map(([k, v]) => ({ k, v }));
+return Object.assign(this.statusVals(), {
+  n: Math.min(s, 5), title: L[Math.min(s, 5) - 1][0], sub: L[Math.min(s, 5) - 1][1],
+  steps: L.map(([label], i) => ({ n: i + 1, label, cur: i + 1 === s ? 'step' : 'false', mk: i + 1 < s ? '✓' : String(i + 1), bg: i + 1 < s ? '#15803d' : i + 1 === s ? '#0b2a7a' : '#f1f4f9', fg: i + 1 <= s ? '#fff' : '#5b6577', line: i + 1 < s ? '#15803d' : '#e3e8f0' })),
+  is1: s === 1, is2: s === 2, is3: s === 3, is4: s === 4, is5: s === 5, isDone: s === 6, showNav: s <= 5,
+  nextLabel: s === 5 ? 'ยืนยันการเพิ่มสาขา' : 'ดำเนินการต่อ',
+  next: () => this.setState({ s: Math.min(6, s + 1) }), prev: () => this.setState({ s: Math.max(1, s - 1) }),
+  hourOpts: H.map(([label, desc], i) => ({ label, desc, on: h === i, bd: h === i ? '#1d5fd6' : '#e3e8f0', bg: h === i ? '#f5f9ff' : '#fff', ring: h === i ? '#1d5fd6' : '#c9d2e0', dot: h === i ? '#1d5fd6' : 'transparent', pick: () => this.setState({ h: i }) })),
+  sameTime: h === 1,
+  review: [
+    { t: 'ข้อมูลร้านยา', go: () => this.setState({ s: 1 }), rows: kv([['ชื่อร้าน (ภาษาไทย)','สุขใจฟาร์มาซี'],['เลขที่ใบอนุญาต','จบ 1/2569'],['ชื่อสาขา / รหัสสาขา','สาขาขุนซ่อง / PM090'],['เบอร์โทรร้านยา','039-000-000'],['เวลาเปิด-ปิด','ทุกวัน · เปิดบริการ 24 ชั่วโมง']]) },
+    { t: 'ตำแหน่งที่ตั้งร้านยา', go: () => this.setState({ s: 2 }), rows: kv([['ที่อยู่','75/1 หมู่ 13 ตำบลขุนซ่อง อำเภอแก่งหางแมว จังหวัดจันทบุรี 22160'],['ละติจูด / ลองจิจูด','13.015858 / 102.007305']]) },
+    { t: 'ผู้ติดต่อและผู้ดำเนินกิจการ', go: () => this.setState({ s: 3 }), rows: kv([['ผู้ติดต่อร้าน / สาขา','[ชื่อผู้ติดต่อ]'],['นิติบุคคล','[ชื่อนิติบุคคล]'],['ผู้ดำเนินกิจการ','[ชื่อผู้ดำเนินกิจการ]']]) },
+    { t: 'ข้อมูลใบอนุญาต', go: () => this.setState({ s: 4 }), rows: kv([['ผู้รับอนุญาต','[ชื่อผู้รับอนุญาต]'],['เลขใบอนุญาต / วันหมดอายุ','[เลขใบอนุญาต] / [วันหมดอายุ]'],['ผู้มีหน้าที่ปฏิบัติการ','[ชื่อเภสัชกร] · ภ.[เลขใบประกอบวิชาชีพ]']]) }
+  ].map(r => r)
+});
+}
+}
+</script>
+</body>
+</html>

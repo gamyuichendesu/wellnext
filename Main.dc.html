@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาพรวมระบบ WellNext</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6;text-decoration:none}a:hover{color:#0b2a7a;text-decoration:underline}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #e3e8f0;border-radius:10px;background:#fff}
+.num{flex:0 0 28px;height:28px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.st{font-size:14px;font-weight:600;color:#111827;line-height:22px}
+.sd{font-size:12px;color:#5b6577;line-height:18px}
+.pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.arrow{color:#8a97ab;font-size:14px}
+</style>
+</helmet>
+<div style="width:1600px;height:1040px;box-sizing:border-box;padding:56px 64px;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b2a7a"></rect><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"></path></svg>
+        <span style="font-size:22px;font-weight:700;color:#0b2a7a">WellNext</span>
+        <span class="pill" style="background:#e9f9ef;color:#15803d">ผ่านการรับรอง อย. (Telepharmacy)</span>
+      </div>
+      <h1 style="margin:0;font-size:36px;line-height:46px;font-weight:700">ระบบปรึกษาเภสัชกรออนไลน์และสั่งยาจัดส่งถึงบ้าน</h1>
+      <p style="margin:0;font-size:15px;line-height:24px;color:#5b6577;max-width:980px">BLUF: ลูกค้าเลือกร้านยาใกล้ตัว → ส่งข้อมูลสุขภาพ → เภสัชกรรับคิว ปรึกษาผ่านแชท/วิดีโอคอล → ออกใบสั่งยา → ลูกค้าชำระเงินด้วย QR → ร้านจัดยา แล้วจัดส่งหรือให้ลูกค้ามารับที่ร้าน — ร้านยาเป็นเจ้าของข้อมูลลูกค้าและติดตามอาการต่อได้</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:12px;color:#5b6577">
+      <span>อ้างอิง: คู่มือ ICH by Pharmax + ภาพหน้าจอระบบจริง v1.0.14 (01/12/2026)</span>
+      <span>ข้อมูลในหน้าจอเป็นข้อมูลจำลอง</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1;min-height:0">
+    <section style="background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px;line-height:26px">ลูกค้า / ผู้ป่วย</h2><span class="pill" style="background:#eaf1ff;color:#0b2a7a">Mobile Web</span></div>
+      <a class="step" href="P01-Login.dc.html" style="color:inherit;text-decoration:none"><span class="num">1</span><span><span class="st" style="display:block">สมัคร / เข้าสู่ระบบ</span><span class="sd">เบอร์โทร → OTP (59 วินาที) → PIN</span></span></a>
+      <a class="step" href="P02-NearbyStores.dc.html" style="color:inherit;text-decoration:none"><span class="num">2</span><span><span class="st" style="display:block">ร้านยาใกล้ฉัน</span><span class="sd">ค้นหา / เรียง / กรอง “ปรึกษาได้ตอนนี้” รัศมี 10 กม.</span></span></a>
+      <a class="step" href="P03-StoreDetail.dc.html" style="color:inherit;text-decoration:none"><span class="num">3</span><span><span class="st" style="display:block">รายละเอียดร้านยา</span><span class="sd">สถานะร้าน เภสัชกรออนไลน์ เวลาเปิด-ปิด ระยะทาง</span></span></a>
+      <a class="step" href="P04-ConsultForm.dc.html" style="color:inherit;text-decoration:none"><span class="num">4</span><span><span class="st" style="display:block">ขอปรึกษาเภสัชกร</span><span class="sd">ข้อมูลติดต่อ/ที่อยู่ + ข้อมูลสุขภาพ · ระบบจับคู่ร้านใกล้ให้อัตโนมัติ</span></span></a>
+      <a class="step" href="P05-WaitingQueue.dc.html" style="color:inherit;text-decoration:none"><span class="num">5</span><span><span class="st" style="display:block">กำลังหาเภสัชกรให้คุณ</span><span class="sd">คิวละ 5 นาที/ร้าน · หมดเวลา → ส่งต่อร้านถัดไป</span></span></a>
+      <a class="step" href="P06-ConsultChat.dc.html" style="color:inherit;text-decoration:none"><span class="num">6</span><span><span class="st" style="display:block">ปรึกษา แชท / วิดีโอคอล</span><span class="sd">รับใบสั่งยาจากเภสัชกร</span></span></a>
+      <a class="step" href="P07-Checkout.dc.html" style="color:inherit;text-decoration:none"><span class="num">7</span><span><span class="st" style="display:block">ชำระเงิน &amp; ติดตามคำสั่งซื้อ</span><span class="sd">Health Rider / นัดรับที่ร้าน ≤ 7 วัน · QR พร้อมเพย์</span></span></a>
+    </section>
+
+    <section style="background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px;line-height:26px">เภสัชกร / ร้านยา</h2><span class="pill" style="background:#eaf1ff;color:#0b2a7a">Web Back-office</span></div>
+      <a class="step" href="R01-Login.dc.html" style="color:inherit;text-decoration:none"><span class="num">1</span><span><span class="st" style="display:block">เข้าสู่ระบบด้วย Provider ID</span><span class="sd">เลขบัตร + PIN → OTP หมอพร้อม → เลือกร้าน/บทบาท</span></span></a>
+      <a class="step" href="R02-RegisterStore.dc.html" style="color:inherit;text-decoration:none"><span class="num">2</span><span><span class="st" style="display:block">ลงทะเบียนร้านยา</span><span class="sd">ข้อมูลร้าน · ตำแหน่ง · ผู้ติดต่อ/ผู้ดำเนินกิจการ · ใบอนุญาต</span></span></a>
+      <a class="step" href="R03-ChatRoom.dc.html" style="color:inherit;text-decoration:none"><span class="num">3</span><span><span class="st" style="display:block">ห้องแชท</span><span class="sd">รับคิว · วิดีโอคอล · ใบสั่งยา (ค้นยา/ส่วนลด/คำแนะนำ) · จบการปรึกษา</span></span></a>
+      <a class="step" href="R04-Pickup.dc.html" style="color:inherit;text-decoration:none"><span class="num">4</span><span><span class="st" style="display:block">รับยาที่ร้าน</span><span class="sd">รอเข้ารับ · เลยเวลานัด · รับยาแล้ว · ไม่มารับ</span></span></a>
+      <a class="step" href="R05-Inventory.dc.html" style="color:inherit;text-decoration:none"><span class="num">5</span><span><span class="st" style="display:block">คลังยา</span><span class="sd">นำเข้า/ส่งออก Excel · เพิ่มยา · เพิ่มสต๊อก · สแกนบาร์โค้ด</span></span></a>
+      <a class="step" href="R06-QueueHistory.dc.html" style="color:inherit;text-decoration:none"><span class="num">6</span><span><span class="st" style="display:block">ประวัติคิว &amp; การจ่ายยา</span><span class="sd">บันทึกการให้บริการ · ส่งต่อสถานพยาบาล · ติดตามอาการ</span></span></a>
+      <a class="step" href="R08-Admin.dc.html" style="color:inherit;text-decoration:none"><span class="num">7</span><span><span class="st" style="display:block">Admin ประจำร้าน</span><span class="sd">ผู้ใช้ · สาขา (เพิ่มสาขา 5 ขั้น) · ภาพรวมทุกสาขา</span></span></a>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px;min-height:0">
+      <div style="background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-size:18px;line-height:26px">สถานะคำสั่งซื้อ (ใช้ร่วมทั้ง 2 ฝั่ง)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span class="pill" style="background:#eaf1ff;color:#1b44a8">กำลังปรึกษา</span><span class="arrow" aria-hidden="true">→</span>
+          <span class="pill" style="background:#fff4e8;color:#c2410c">รอชำระเงิน</span><span class="arrow" aria-hidden="true">→</span>
+          <span class="pill" style="background:#fff4e8;color:#c2410c">จ่ายแล้ว รอจัดยา</span><span class="arrow" aria-hidden="true">→</span><span class="pill" style="background:#eaf1ff;color:#1b44a8">รอไรเดอร์</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <div style="border:1px dashed #8a97ab;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px">
+            <span class="label" style="font-size:12px;font-weight:600;color:#5b6577">จัดส่งถึงบ้าน</span>
+            <span class="pill" style="background:#eaf1ff;color:#1b44a8;align-self:flex-start">กำลังจัดส่ง</span>
+            <span class="pill" style="background:#e9f9ef;color:#15803d;align-self:flex-start">ส่งสำเร็จ</span>
+          </div>
+          <div style="border:1px dashed #8a97ab;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:#5b6577">รับยาที่ร้าน</span>
+            <span class="pill" style="background:#eaf1ff;color:#1b44a8;align-self:flex-start">รอมารับที่ร้าน</span>
+            <span class="pill" style="background:#e9f9ef;color:#15803d;align-self:flex-start">รับยาแล้ว</span>
+          </div>
+        </div>
+        <span class="sd">ทางออกอื่น: <b style="color:#be123c">ยกเลิก</b> · <b style="color:#be123c">ไม่มารับ</b> · คิว <b style="color:#be123c">ไม่มีใครรับ</b> / <b style="color:#c2410c">ส่งต่อร้านอื่น</b></span>
+      </div>
+      <div style="background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:18px;line-height:26px">บทบาทผู้ใช้ฝั่งร้านยา</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:20px">
+          <div style="display:flex;gap:10px"><span class="pill" style="background:#0b2a7a;color:#fff;flex:0 0 112px;justify-content:center">ADMIN</span><span>ผู้ดูแลร้าน: อนุมัติสิทธิ์ จัดการผู้ใช้และสาขา + ทุกเมนู</span></div>
+          <div style="display:flex;gap:10px"><span class="pill" style="background:#1d5fd6;color:#fff;flex:0 0 112px;justify-content:center">PHARMACIST</span><span>เภสัชกร: รับคิว ปรึกษา ออกใบสั่งยา ติดตามอาการ</span></div>
+          <div style="display:flex;gap:10px"><span class="pill" style="background:#eaf1ff;color:#0b2a7a;flex:0 0 112px;justify-content:center">ASSISTANT</span><span>ผู้ช่วยเภสัชกร: จัดยา รับยาที่ร้าน คลังยา</span></div>
+        </div>
+        <span class="sd">เพิ่มเภสัชกรเข้าร้านผ่าน Private Provider ID (ทีละคน หรืออัปโหลด .xlsx ≤ 10 MB)</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

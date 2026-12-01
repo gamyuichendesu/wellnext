@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — ประวัติการสั่งซื้อ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.seg{height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#111827;cursor:pointer;white-space:nowrap}
+.segOn{background:#0b2a7a;color:#fff}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ln{display:flex;justify-content:space-between;font-size:12px;color:#5b6577}
+.dot{width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+  </header>
+
+  <template data-sc="if" value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px">
+      <div><h1 style="margin:0;font-size:21px">ประวัติการสั่งซื้อ</h1><span style="font-size:13px;color:#5b6577">ตรวจสอบสถานะและรายละเอียดคำสั่งซื้อของคุณ</span></div>
+      <div style="display:flex;gap:6px;overflow-x:auto;background:#eef2f8;border-radius:999px;padding:4px" role="tablist"><template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="4"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></template></div>
+      <template data-sc="for" list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <section class="card">
+          <div style="display:flex;gap:12px"><span style="flex:0 0 48px;height:48px;border-radius:12px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">℞</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:15px;color:#0b2a7a">หมายเลขคำสั่งซื้อ<br>{{ o.no }}</b><span style="font-size:12px;color:#5b6577">วันที่ {{ o.date }}</span><span style="font-size:13px;font-weight:700;color:{{ o.fg }}">{{ o.st }}</span></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end"><span style="display:flex;flex-direction:column"><b style="font-size:20px">{{ o.total }}</b><span style="font-size:12px;color:#5b6577">{{ o.items }} รายการ</span></span><button onClick="{{ o.open }}" style="height:40px;padding:0 16px;border-radius:999px;border:0;background:#f1f4f9;font:inherit;font-size:13px;font-weight:700;cursor:pointer">ดูรายละเอียด</button></div>
+        </section>
+      </template>
+      <div style="display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;color:#5b6577">แสดง <select style="height:32px;border:1px solid #c9d2e0;border-radius:8px;font:inherit"><option>10</option></select> ต่อหน้า · 1–10 จาก 15</div>
+      <div style="display:flex;justify-content:center;gap:8px"><button aria-label="ก่อนหน้า" style="width:40px;height:40px;border-radius:999px;border:1px solid #c9d2e0;background:#fff;cursor:pointer">‹</button><span style="height:40px;padding:0 16px;border-radius:999px;background:#eaf1ff;display:flex;align-items:center;font-weight:700">1 / 2</span><button aria-label="ถัดไป" style="width:40px;height:40px;border-radius:999px;border:1px solid #c9d2e0;background:#fff;cursor:pointer">›</button></div>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px">
+      <button onClick="{{ back }}" style="align-self:flex-start;height:38px;padding:0 14px;border:1px solid #c9d2e0;border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">← ติดตามคำสั่งซื้อ</button>
+      <section class="card" style="background:#eaf1ff;border-color:#eaf1ff;gap:4px"><b style="font-size:14px">หมายเลขคำสั่งซื้อ<br>#payment_wellnext_000042</b><span style="font-size:12px;color:#5b6577">วันที่ 01/12/2026 14:12 น.</span><b style="font-size:13px;margin-top:6px">จัดส่งถึงบ้าน</b><span style="font-size:12px;color:#5b6577">กำลังเตรียมยา</span></section>
+      <section class="card">
+        <span style="font-size:12px;color:#5b6577">จัดส่งถึงบ้าน</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;padding-top:2px">
+          <span style="position:absolute;left:11px;right:11px;top:13px;height:2px;background:#e3e8f0"></span>
+          <span style="position:absolute;left:11px;width:50%;top:13px;height:2px;background:#1d5fd6"></span>
+          <template data-sc="for" list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <span style="position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center"><span class="dot" style="background:{{ s.bg }};border:{{ s.bd }}">{{ s.mk }}</span><span style="font-size:10px;line-height:13px;font-weight:600">{{ s.label }}</span><span style="font-size:9px;color:#5b6577">{{ s.t }}</span></span>
+          </template>
+        </div>
+      </section>
+      <section class="card"><span style="font-size:13px;font-weight:700">กำลังจัดหาไรเดอร์</span><span style="font-size:12px;color:#5b6577">ส่งคำขอให้ผู้ให้บริการแล้ว กำลังรอคนขับรับงาน</span><div style="display:flex;justify-content:space-between;background:#f5f7fb;border-radius:10px;padding:10px 12px;font-size:12px"><span style="color:#5b6577">เลขอ้างอิงขนส่ง:</span><b style="font-family:'IBM Plex Mono',monospace">D26120114720ACP</b></div></section>
+      <section class="card">
+        <div style="display:flex;gap:10px"><span style="color:#e11d48">●</span><span style="display:flex;flex-direction:column;font-size:12px;color:#5b6577;line-height:18px"><b style="font-size:14px;color:#111827">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</b>เภสัชกรผู้ดูแล: ภก.ณัฐพล ศรีสวัสดิ์<br>เบอร์โทรติดต่อ: 02-000-0000</span></div>
+        <div style="display:flex;gap:10px"><span style="color:#15803d">●</span><span style="display:flex;flex-direction:column;font-size:12px;color:#5b6577;line-height:18px"><b style="font-size:14px;color:#111827">ที่อยู่จัดส่ง</b>จุฑามาศ นิ่มคำ | 0953605926<br>27/60 รีเจ้นท์โฮม ติวานนท์ ซอยติวานนท์ 4 ตลาดขวัญ เมืองนนทบุรี นนทบุรี 11000<br>หมายเหตุถึงคนขับ: ที่อยู่ใช้สำหรับรับยาที่บ้าน</span></div>
+      </section>
+      <section class="card">
+        <b style="font-size:13px">รายการยา</b>
+        <div class="ln" style="color:#111827"><span>Paracetamol 500 mg · 1 แผง</span><span>฿15.00</span></div>
+        <div class="ln" style="color:#111827"><span>ยาอมบรรเทาอาการเจ็บคอ · 1 กล่อง</span><span>฿45.00</span></div>
+        <div class="ln"><span>ราคารวม (2 รายการ)</span><span>฿60.00</span></div>
+        <div class="ln"><span>ค่าจัดส่ง</span><span>฿40.00</span></div>
+        <div class="ln"><b style="color:#111827">วิธีชำระเงิน</b><b style="color:#111827">QR พร้อมเพย์</b></div>
+        <div style="display:flex;justify-content:space-between"><b>ยอดรวมทั้งหมด</b><b style="color:#15803d">฿100.00</b></div>
+      </section>
+    </div>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { v: 'list', t: 'all' }; }
+renderVals() {
+const st = this.state;
+const O = [
+  { no: '#payment_wellnext_000042', date: '01/12/2026 14:12 น.', st: 'กำลังดำเนินการ', k: 'run', total: '฿100.00', items: 2 },
+  { no: '#payment_wellnext_000037', date: '25/11/2026 17:53 น.', st: 'เสร็จสิ้น', k: 'done', total: '฿288.00', items: 4 },
+  { no: '#payment_wellnext_000031', date: '20/11/2026 10:02 น.', st: 'ปิดนัดรับ (ไม่มารับ)', k: 'closed', total: '฿56.00', items: 1 }
+];
+const C = { run: '#c2410c', done: '#15803d', closed: '#be123c' };
+const L = [['ชำระเงินแล้ว','01/12 14:12','done'],['กำลังเตรียมยา','01/12 14:15','done'],['รอไรเดอร์','01/12 14:19','cur'],['กำลังจัดส่ง','',''],['จัดส่งสำเร็จ','','']];
+return {
+  isList: st.v === 'list', isDetail: st.v === 'detail', back: () => this.setState({ v: 'list' }),
+  tabs: [['all','ทั้งหมด'],['run','กำลังดำเนินการ'],['done','เสร็จสิ้น'],['closed','ปิดนัดรับ']].map(([id, label]) => ({ label, on: st.t === id, cls: st.t === id ? 'seg segOn' : 'seg', pick: () => this.setState({ t: id }) })),
+  orders: O.filter(o => st.t === 'all' || o.k === st.t).map(o => ({ ...o, fg: C[o.k], open: () => this.setState({ v: 'detail' }) })),
+  steps: L.map(([label, t, k]) => ({ label, t, mk: k === 'done' ? '✓' : '', bg: k === 'done' ? '#1d5fd6' : k === 'cur' ? '#fff' : '#c9d2e0', bd: k === 'cur' ? '3px dashed #1d5fd6' : '0' }))
+};
+}
+}
+</script>
+</body>
+</html>

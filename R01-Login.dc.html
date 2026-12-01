@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext for Pharmacy — เข้าสู่ระบบ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:10px;color:#dbe6ff;text-decoration:none;font-size:14px;font-weight:500;border:0;background:none;font-family:inherit;cursor:pointer;width:100%;text-align:left;box-sizing:border-box}
+.nav:hover{background:#1b44a8;color:#fff}
+.navOn{background:#1b44a8;color:#fff;font-weight:700}
+.cnt{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.bp{background:#0b2a7a;color:#fff}.bp:hover{background:#1b44a8;color:#fff}
+.bb{background:#1d5fd6;color:#fff}.bb:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#0b2a7a;border:1px solid #c9d2e0}.bs:hover{background:#eaf1ff;color:#0b2a7a}
+.bd{background:#fff;color:#be123c;border:1px solid #fecdd3}.bd:hover{background:#fff0f2}
+.bg{background:#15803d;color:#fff}
+.bdis{background:#c9d2e0;color:#fff;cursor:not-allowed}
+.in{min-height:40px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;color:#111827;background:#fff;width:100%}
+.lb{font-size:12px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,0.06)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#5b6577}
+.chip{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5b6577;cursor:pointer}
+.chipOn{background:#0b2a7a;color:#fff}
+th{font-size:12px;font-weight:600;color:#5b6577;text-align:left;padding:12px 14px;background:#f5f7fb;white-space:nowrap}
+td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:middle}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.dlg{width:100%;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,0.25);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
+.x{width:36px;height:36px;border-radius:999px;border:0;background:#f1f4f9;cursor:pointer;font-size:14px}
+.ic{width:36px;height:36px;border-radius:10px;border:1px solid #e3e8f0;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#0b2a7a}
+
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827">
+
+<template data-sc="if" value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;background:linear-gradient(135deg,#f5f9ff,#e3eefc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 20px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center">
+    <span style="display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700;color:#0b2a7a"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b2a7a"></rect><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span>
+    <span style="width:1px;height:90px;background:#c9d2e0"></span>
+    <div style="display:flex;flex-direction:column;gap:8px"><h1 style="margin:0;font-size:24px">ยินดีต้อนรับ</h1><span style="font-size:13px;color:#5b6577">กรุณาล็อกอินด้วยบัญชี Provider ID สำหรับลงทะเบียนร้านขายยา</span>
+      <button class="btn" onClick="{{ toPid }}" style="background:#14532d;color:#fff;border-radius:999px;min-height:48px;padding:0 6px 0 6px;align-self:flex-start"><span style="background:#166534;border-radius:999px;padding:6px 12px;font-size:11px">PROVIDER iD</span><span style="padding:0 14px">Continue with Provider ID</span></button></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;color:#5b6577"><a href="#">คู่มือการใช้งาน</a><span>เวอร์ชัน 1.0.14</span></div>
+</div>
+</template>
+
+<template data-sc="if" value="{{ isPid }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;background:#1f5d45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 20px;box-sizing:border-box;color:#fff">
+  <div style="text-align:center"><b style="font-size:28px;letter-spacing:.02em">PROVIDER iD</b><div style="font-size:12px;opacity:.85">ระบบหมอพร้อม Digital ID · ระบบตรวจสอบสถานะและยืนยันข้อมูลบุคคล บน แพลตฟอร์มหมอพร้อม</div><div style="font-size:11px;opacity:.7">(หน้าของผู้ให้บริการภายนอก — แสดงเพื่อประกอบ flow)</div></div>
+  <div style="width:100%;max-width:720px;background:#f4f6f5;color:#111827;border-radius:20px;padding:28px;box-sizing:border-box;display:flex;gap:28px;flex-wrap:wrap">
+    <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px"><b style="text-align:center">เข้าสู่ระบบด้วยเลขบัตรประชาชน</b>
+      <div style="background:#e6ebe9;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px"><label class="f"><span class="lb">เลขบัตรประชาชน</span><input class="in" inputmode="numeric"></label><div style="display:flex;justify-content:space-between;font-size:12px"><span>PIN</span><a href="#" style="color:#15803d">ลืม PIN ?</a></div><div style="display:flex;gap:6px;justify-content:center"><input class="in" aria-label="PIN 1" style="width:36px;text-align:center"><input class="in" aria-label="PIN 2" style="width:36px"><input class="in" aria-label="PIN 3" style="width:36px"><input class="in" aria-label="PIN 4" style="width:36px"><input class="in" aria-label="PIN 5" style="width:36px"><input class="in" aria-label="PIN 6" style="width:36px"></div></div>
+      <button class="btn" style="background:#15803d;color:#fff;min-height:44px" onClick="{{ toOtp }}">เข้าสู่ระบบ</button>
+      <span style="text-align:center;font-size:12px">ไทย | EN</span></div>
+    <div style="flex:1 1 200px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12px"><b style="font-size:13px">สแกน QR Code ด้วยแอปพลิเคชัน MOPH ID เพื่อเข้าสู่ระบบ</b><a href="#" style="color:#1d5fd6">กดที่นี่เพื่อดาวน์โหลดแอปพลิเคชัน</a><div role="img" aria-label="QR Code สำหรับเข้าสู่ระบบ (ซ่อนอยู่)" style="width:140px;height:140px;border-radius:12px;background:repeating-linear-gradient(45deg,#cfd8d4 0 6px,#e6ebe9 6px 12px);display:flex;align-items:center;justify-content:center"><span style="background:#15803d;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700">แสดง QR Code Login</span></div></div>
+  </div>
+</div>
+</template>
+
+<template data-sc="if" value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;background:linear-gradient(160deg,#8fdcc0 0 55%,#fff 55%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 20px;box-sizing:border-box;text-align:center">
+  <b style="font-size:16px">ยืนยันตัวตนด้วย OTP</b>
+  <b style="font-size:14px">เราได้ส่งรหัส OTP ไปที่ Line OA หมอพร้อม และแอปพลิเคชันหมอพร้อม</b>
+  <span style="font-size:13px">กรุณาตรวจสอบข้อความแจ้งเตือนของท่าน แล้วนำรหัส OTP มาใส่ที่นี่</span><span style="font-size:12px;color:#5b6577">Ref: riquN</span>
+  <div style="display:flex;gap:8px"><input class="in" aria-label="OTP 1" style="width:40px;height:46px;text-align:center"><input class="in" aria-label="OTP 2" style="width:40px"><input class="in" aria-label="OTP 3" style="width:40px"><input class="in" aria-label="OTP 4" style="width:40px"><input class="in" aria-label="OTP 5" style="width:40px"><input class="in" aria-label="OTP 6" style="width:40px"></div>
+  <span style="font-size:13px"><b style="color:#be123c">*</b> ได้รับรหัส OTP หรือไม่ ?<br>ขอรหัสใหม่ในอีก {{ sec }}</span><span style="font-size:12px">หรือ</span>
+  <button onClick="{{ toWelcome }}" style="background:none;border:0;color:#15803d;font:inherit;font-weight:700;cursor:pointer;min-height:40px">ออกจากระบบ</button>
+  <button class="btn bp" onClick="{{ toLoading }}">ยืนยัน OTP (เดโม)</button>
+</div>
+</template>
+
+<template data-sc="if" value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;background:linear-gradient(135deg,#f5f9ff,#e3eefc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <span style="display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#0b2a7a"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b2a7a"></rect><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span>
+  <span style="font-size:13px;color:#5b6577">Loading...</span>
+  <span style="width:200px;height:6px;border-radius:999px;background:#c9d2e0;overflow:hidden"><span style="display:block;width:80%;height:100%;background:#0b2a7a"></span></span>
+  <span style="font-size:12px;color:#5b6577">กำลังเชื่อมต่อระบบ กรุณารอสักครู่</span>
+  <button class="btn bs" onClick="{{ toSelect }}">ไปต่อ</button>
+</div>
+</template>
+
+<template data-sc="if" value="{{ isSelect }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh;background:#eef2f8;display:flex;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box">
+  <div style="width:100%;max-width:1100px;display:flex;flex-wrap:wrap;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,0.12)">
+    <div style="flex:1 1 360px;min-height:420px;background:linear-gradient(160deg,#f5f9ff,#dbe8fb);padding:32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+      <span style="display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;color:#0b2a7a"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b2a7a"></rect><path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="4" stroke-linecap="round"></path></svg>WellNext</span>
+      <div role="img" aria-label="ภาพประกอบร้านขายยา" style="height:220px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;gap:12px"><span style="width:70px;height:110px;border-radius:12px;background:#1d5fd6"></span><span style="width:90px;height:140px;border-radius:12px;background:#eaf1ff;display:flex;align-items:center;justify-content:center;font-size:56px;color:#1d5fd6;font-weight:700">+</span><span style="width:50px;height:80px;border-radius:12px;background:#0b2a7a"></span></div>
+    </div>
+    <div style="flex:1.3 1 460px;background:#41546f;color:#fff;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1 style="margin:0;font-size:22px">ยินดีต้อนรับ</h1><span style="font-size:13px;opacity:.85">กรุณาเลือกร้านยาที่คุณต้องการเข้าใช้งาน</span></div><button onClick="{{ toWelcome }}" class="btn" style="background:#fff;color:#111827;border-radius:999px;min-height:36px">ออกจากระบบ</button></div>
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25)"><span style="width:40px;height:40px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><b>จุฑามาศ นิ่มคำ</b></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist"><template data-sc="for" list="{{ roles }}" as="r" hint-placeholder-count="4"><button role="tab" aria-selected="{{ r.on }}" onClick="{{ r.pick }}" style="height:34px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}<template data-sc="if" value="{{ r.hasN }}" hint-placeholder-val="{{ false }}"> <span style="background:#fff;color:#1d5fd6;border-radius:999px;padding:1px 7px;margin-left:4px">{{ r.n }}</span></template></button></template></div>
+      <template data-sc="if" value="{{ isReq }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;color:#111827;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b>คำขอสิทธิ์เข้าใช้งาน</b><button class="btn bp" onClick="{{ toggleNew }}" style="min-height:34px">+ ขอสิทธิ์เข้าใช้ร้านยาเพิ่มเติม</button></div>
+          <template data-sc="if" value="{{ showNew }}" hint-placeholder-val="{{ false }}"><div style="background:#f5f7fb;border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f"><span class="lb">ร้านยา *</span><select class="in"><option>สุขใจฟาร์มาซี สาขาบางนา</option></select></label><label class="f"><span class="lb">สิทธิ์ *</span><select class="in"><option>PHARMACIST</option><option>ASSISTANT</option><option>ADMIN</option></select></label><label class="f" style="grid-column:1/-1"><span class="lb">หมายเหตุถึงผู้ดูแล (ถ้ามี)</span><input class="in"></label><div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px"><button class="btn bs" onClick="{{ toggleNew }}">ยกเลิก</button><button class="btn bp" onClick="{{ toggleNew }}">ส่งคำขอ</button></div></div></template>
+          <div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #e3e8f0;border-radius:12px;padding:12px"><span><b style="font-size:14px">สุขใจฟาร์มาซี สาขารามอินทรา</b><br><span style="font-size:12px;color:#5b6577">ขอสิทธิ์ PHARMACIST · 28/11/2026</span></span><span class="badge" style="background:#fff4e8;color:#c2410c">รอดำเนินการ</span></div>
+        </div>
+      </template>
+      <template data-sc="if" value="{{ isStores }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px">
+          <template data-sc="for" list="{{ stores }}" as="s" hint-placeholder-count="4">
+            <a href="R03-ChatRoom.dc.html" style="display:flex;gap:14px;align-items:center;background:#fff;color:#111827;border-radius:16px;padding:16px;text-decoration:none"><span style="width:44px;height:44px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;display:flex;align-items:center;justify-content:center;font-weight:700">⌂</span><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:14px">{{ s.name }}</b><span style="font-size:12px;color:#5b6577">เลขที่ใบอนุญาต: {{ s.lic }}</span><span class="badge" style="background:#eaf1ff;color:#1b44a8;height:20px;font-size:11px;align-self:flex-start">{{ s.role }}</span></span></a>
+          </template>
+          <template data-sc="if" value="{{ noStore }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;color:#5b6577;border-radius:16px;padding:20px;text-align:center;font-size:13px">ยังไม่มีร้านยาในบทบาทนี้ · <a href="R02-RegisterStore.dc.html">ลงทะเบียนร้านยา</a></div></template>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>
+</template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+statusVals(){ const s = this.state.status || 'ready'; return { statusOpen: !!this.state.sOpen, statusLabel: { ready: 'ออนไลน์', brk: 'พักเบรก', closed: 'ปิดร้านชั่วคราว' }[s], toggleStatus: () => this.setState({ sOpen: !this.state.sOpen }), setReady: () => this.setState({ status: 'ready', sOpen: false }), setBreak: () => this.setState({ status: 'brk', sOpen: false }), setClosed: () => this.setState({ status: 'closed', sOpen: false }) }; }
+
+constructor(p){ super(p); this.state = { s: 'welcome', role: 'ADMIN', sec: 179, nw: false }; }
+componentDidMount(){ this.t = setInterval(() => { if (this.state.s === 'otp' && this.state.sec > 0) this.setState({ sec: this.state.sec - 1 }); }, 1000); }
+componentWillUnmount(){ clearInterval(this.t); }
+renderVals() {
+const st = this.state, go = (s) => () => this.setState({ s, sec: 179 });
+const S = { ADMIN: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569'],['สุขใจฟาร์มาซี สาขาเสนานิคม','กท 243/2565'],['สุขใจฟาร์มาซี สาขารัชดา','กท 312/2562'],['สุขใจฟาร์มาซี สาขาบางนา','กท 306/2566']], PHARMACIST: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569']], ASSISTANT: [] };
+const list = S[st.role] || [];
+return {
+  isWelcome: st.s === 'welcome', isPid: st.s === 'pid', isOtp: st.s === 'otp', isLoading: st.s === 'loading', isSelect: st.s === 'select',
+  toWelcome: go('welcome'), toPid: go('pid'), toOtp: go('otp'), toLoading: go('loading'), toSelect: go('select'), sec: st.sec,
+  roles: [['ADMIN',29],['PHARMACIST',0],['ASSISTANT',0],['คำขอสิทธิ์เข้าใช้งาน',0]].map(([r, n]) => ({ label: r, n, hasN: n > 0, on: st.role === r, bg: st.role === r ? '#1d5fd6' : '#fff', fg: st.role === r ? '#fff' : '#111827', pick: () => this.setState({ role: r }) })),
+  isReq: st.role === 'คำขอสิทธิ์เข้าใช้งาน', isStores: st.role !== 'คำขอสิทธิ์เข้าใช้งาน',
+  stores: list.map(([name, lic]) => ({ name, lic, role: st.role === 'ADMIN' ? 'ผู้ดูแลร้านยา' : st.role })), noStore: list.length === 0 && st.role !== 'คำขอสิทธิ์เข้าใช้งาน',
+  showNew: st.nw, toggleNew: () => this.setState({ nw: !st.nw })
+};
+}
+}
+</script>
+</body>
+</html>

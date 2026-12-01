@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — แชทปรึกษาเภสัชกร</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.icb{width:36px;height:36px;border-radius:999px;border:0;background:#eaf1ff;color:#0b2a7a;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.me{align-self:flex-end;background:#0b2a7a;color:#fff;padding:9px 14px;border-radius:16px 16px 4px 16px;font-size:14px;max-width:75%}
+.ph{align-self:flex-start;background:#f1f4f9;padding:9px 14px;border-radius:16px 16px 16px 4px;font-size:14px;max-width:75%}
+.tm{font-size:10px;color:#8a97ab}
+.round{width:60px;height:60px;border-radius:999px;border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column;position:relative">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+    <a class="hb" href="P07-Checkout.dc.html" aria-label="ตะกร้าสินค้า 1 รายการ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2 12h11l2-8H6"></path><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg><span style="position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:999px;background:#f59e0b;color:#111827;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">1</span></a>
+  </header>
+  <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #e3e8f0">
+    <a href="P10-ChatList.dc.html" aria-label="ย้อนกลับ" style="width:32px;height:40px;display:flex;align-items:center;justify-content:center;color:#111827;text-decoration:none;font-size:20px">‹</a>
+    <span style="position:relative;width:36px;height:36px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">ณศ<span style="position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:999px;background:#15803d;border:2px solid #fff"></span></span>
+    <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">ภก.ณัฐพล ศรีสวัสดิ์</b><span style="font-size:11px;color:#15803d">ออนไลน์</span></span>
+    <button class="icb" aria-label="วิดีโอคอล" onClick="{{ toCall }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg></button>
+    <a class="icb" href="P03-StoreDetail.dc.html" aria-label="ข้อมูลร้านยาและเภสัชกร">i</a>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+    <div style="background:#eaf1ff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;font-size:12px;line-height:18px"><span aria-hidden="true" style="color:#0b2a7a;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg></span><span><b style="color:#0b2a7a">คุณกำลังปรึกษาเภสัชกร</b><br><span style="color:#5b6577">เพื่อความปลอดภัย กรุณาอย่าแชร์ข้อมูลส่วนบุคคล เช่น เลขบัตรประชาชน เลขบัญชีธนาคาร</span></span></div>
+    <span style="align-self:center;font-size:11px;color:#5b6577">วันนี้</span>
+    <div class="ph">สวัสดีค่ะ เภสัชกรอ่านข้อมูลอาการแล้วนะคะ มีไข้ร่วมด้วยไหมคะ</div><span class="tm">14:02 น.</span>
+    <div class="me">ไม่มีไข้ค่ะ เจ็บคอกับไอ</div><span class="tm" style="align-self:flex-end">14:03 น. ✓</span>
+    <div style="align-self:flex-start;display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:14px;padding:10px 12px"><span class="icb" aria-hidden="true">▶</span><span style="display:flex;flex-direction:column"><b style="font-size:13px">วิดีโอคอล</b><span style="font-size:11px;color:#5b6577">02:19</span></span></div>
+    <span style="align-self:center;font-size:11px;color:#8a97ab;margin-top:6px">— เภสัชกรแนะนำยา —</span>
+    <section style="border:1px solid #e3e8f0;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:6px;font-size:13px"><b style="color:#1d5fd6">คำแนะนำและจ่ายยา</b><span style="color:#5b6577">โดย ภก.ณัฐพล</span></div>
+      <div style="display:flex;gap:10px;align-items:center;background:#f5f7fb;border-radius:12px;padding:10px"><span class="icb" aria-hidden="true" style="border-radius:10px">℞</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13px">Paracetamol 500 mg</b><span style="font-size:11px;color:#5b6577">เมื่อมีไข้หรือปวด ทุก 4–6 ชม.</span></span><span style="font-size:12px;color:#5b6577">จำนวน 1 แผง</span></div>
+      <div style="display:flex;gap:10px;align-items:center;background:#f5f7fb;border-radius:12px;padding:10px"><span class="icb" aria-hidden="true" style="border-radius:10px">℞</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13px">ยาอมบรรเทาอาการเจ็บคอ</b><span style="font-size:11px;color:#5b6577">อมครั้งละ 1 เม็ด ทุก 3–4 ชม.</span></span><span style="font-size:12px;color:#5b6577">จำนวน 1 กล่อง</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#5b6577"><span>ค่ายา (2 รายการ)</span><span>฿60.00</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b>ยอดสุทธิ</b><b style="font-size:18px">฿60.00</b></div>
+      <span style="font-size:11px;color:#5b6577;margin-top:-8px">ยังไม่รวมค่าจัดส่ง</span>
+      <div style="background:#eaf1ff;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700">คุณมีสินค้าในตะกร้า 2 รายการ</span><a href="P07-Checkout.dc.html" style="min-height:44px;border-radius:10px;background:#15803d;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">ชำระเงิน</a></div>
+    </section>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:8px;padding:10px 12px 14px;border-top:1px solid #e3e8f0">
+    <div style="flex:1;display:flex;align-items:center;border:1px solid #c9d2e0;border-radius:999px;padding:0 6px 0 14px;height:44px"><input aria-label="พิมพ์ข้อความ" placeholder="พิมพ์ข้อความ..." style="flex:1;border:0;font:inherit;font-size:14px;min-width:0;outline-offset:2px"><button aria-label="แนบไฟล์" style="width:32px;height:32px;border:0;background:none;cursor:pointer;color:#5b6577">⎘</button><button aria-label="แนบรูปภาพ" style="width:32px;height:32px;border:0;background:none;cursor:pointer;color:#5b6577">▣</button><button aria-label="ส่งข้อความเสียง" style="width:32px;height:32px;border:0;background:none;cursor:pointer;color:#5b6577"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></button></div>
+    <button aria-label="ส่ง" style="width:44px;height:44px;border-radius:999px;border:0;background:#8a97ab;color:#fff;cursor:pointer">➤</button>
+  </div>
+
+  <template data-sc="if" value="{{ isIncoming }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="สายวิดีโอเรียกเข้า" style="position:absolute;left:10px;right:10px;top:10px;border-radius:24px;background:linear-gradient(180deg,#1b44a8,#1d5fd6);color:#fff;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 32px rgba(15,23,42,0.35);z-index:4">
+      <span style="font-size:12px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px">สายวิดีโอเรียกเข้า</span>
+      <span style="width:96px;height:96px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,255,255,.4)">ณศ</span>
+      <b style="font-size:18px">ภก.ณัฐพล ศรีสวัสดิ์</b><span style="font-size:13px;opacity:.85">กำลังโทรหาคุณ...</span>
+      <div style="display:flex;gap:48px;margin-top:8px"><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px"><button class="round" style="background:#e11d48" aria-label="ปฏิเสธ" onClick="{{ toChat }}">✕</button>ปฏิเสธ</span><span style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px"><button class="round" style="background:#15803d" aria-label="รับสาย" onClick="{{ toInCall }}">▶</button>รับสาย</span></div>
+    </div>
+  </template>
+  <template data-sc="if" value="{{ isInCall }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:#111827;color:#fff;display:flex;flex-direction:column;z-index:5">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 14px"><b style="font-size:14px;flex:1">ภก.ณัฐพล ศรีสวัสดิ์ · {{ callTime }}</b><button onClick="{{ toChat }}" aria-label="ย่อหน้าต่าง" style="width:36px;height:36px;border-radius:999px;border:0;background:#374151;color:#fff;cursor:pointer">⤡</button></div>
+      <span style="font-size:11px;color:#a3aec0;padding:0 14px">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</span>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:14px">
+        <div style="flex:1;border-radius:14px;background:#1f2937;position:relative;display:flex;align-items:center;justify-content:center"><span style="width:72px;height:72px;border-radius:999px;background:#ea580c;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">จ</span><span style="position:absolute;left:10px;bottom:8px;font-size:11px">ผู้ป่วย จุฑามาศ (You)</span></div>
+        <div style="flex:1;border-radius:14px;background:#1f2937;position:relative;display:flex;align-items:center;justify-content:center"><span style="width:72px;height:72px;border-radius:999px;background:#be123c;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">ณ</span><span style="position:absolute;left:10px;bottom:8px;font-size:11px">เภสัชกร</span></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:14px;padding:12px 0 22px"><button class="round" style="width:52px;height:52px;background:#374151" aria-label="ปิดไมค์"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0014 0M12 18v3"></path></svg></button><button class="round" style="width:52px;height:52px;background:#374151" aria-label="ปิดกล้อง">▣</button><button class="round" style="width:52px;height:52px;background:#e11d48" aria-label="วางสาย" onClick="{{ toChat }}">✕</button></div>
+    </div>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { m: 'chat', sec: 0 }; }
+componentDidMount(){ this.t = setInterval(() => { if (this.state.m === 'call') this.setState({ sec: this.state.sec + 1 }); }, 1000); }
+componentWillUnmount(){ clearInterval(this.t); }
+renderVals() {
+const m = this.state.m, s = this.state.sec;
+return {
+  isIncoming: m === 'incoming', isInCall: m === 'call',
+  callTime: String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'),
+  toCall: () => this.setState({ m: 'incoming' }), toInCall: () => this.setState({ m: 'call', sec: 0 }), toChat: () => this.setState({ m: 'chat' })
+};
+}
+}
+</script>
+</body>
+</html>

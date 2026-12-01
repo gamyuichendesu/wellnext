@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext for Pharmacy — ภาพรวมทุกสาขา</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:10px;color:#dbe6ff;text-decoration:none;font-size:14px;font-weight:500;border:0;background:none;font-family:inherit;cursor:pointer;width:100%;text-align:left;box-sizing:border-box}
+.nav:hover{background:#1b44a8;color:#fff}
+.navOn{background:#1b44a8;color:#fff;font-weight:700}
+.cnt{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.bp{background:#0b2a7a;color:#fff}.bp:hover{background:#1b44a8;color:#fff}
+.bb{background:#1d5fd6;color:#fff}.bb:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#0b2a7a;border:1px solid #c9d2e0}.bs:hover{background:#eaf1ff;color:#0b2a7a}
+.bd{background:#fff;color:#be123c;border:1px solid #fecdd3}.bd:hover{background:#fff0f2}
+.bg{background:#15803d;color:#fff}
+.bdis{background:#c9d2e0;color:#fff;cursor:not-allowed}
+.in{min-height:40px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;color:#111827;background:#fff;width:100%}
+.lb{font-size:12px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,0.06)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#5b6577}
+.chip{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5b6577;cursor:pointer}
+.chipOn{background:#0b2a7a;color:#fff}
+th{font-size:12px;font-weight:600;color:#5b6577;text-align:left;padding:12px 14px;background:#f5f7fb;white-space:nowrap}
+td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:middle}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.dlg{width:100%;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,0.25);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
+.x{width:36px;height:36px;border-radius:999px;border:0;background:#f1f4f9;cursor:pointer;font-size:14px}
+.ic{width:36px;height:36px;border-radius:10px;border:1px solid #e3e8f0;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#0b2a7a}
+
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;display:flex;flex-wrap:wrap;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827">
+<aside style="flex:1 1 248px;max-width:100%;background:#0b2a7a;color:#fff;padding:18px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 18px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg><span style="font-size:19px;font-weight:700">WellNext</span></div>
+<a class="nav" href="R03-ChatRoom.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"></path></svg>ห้องแชท<span class="cnt">1</span></a>
+<a class="nav" href="R04-Pickup.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 016 0"></path></svg>รับยาที่ร้าน</a>
+<a class="nav" href="R05-Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path></svg>คลังยา</a>
+<a class="nav" href="R06-QueueHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>ประวัติคิวปรึกษา</a>
+<a class="nav" href="R07-DispenseHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>ประวัติการจ่ายยา</a>
+<a class="nav" href="R08-Admin.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>จัดการผู้ใช้งาน</a>
+<a class="nav" href="R08-Admin.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6"></path></svg>จัดการสาขาร้านยา</a>
+<a class="nav navOn" href="R09-Overview.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>ภาพรวมทุกสาขา</a>
+<span style="flex:1;min-height:24px"></span>
+<div style="background:#123a96;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center"><span style="width:32px;height:32px;border-radius:8px;background:#1b44a8;display:flex;align-items:center;justify-content:center">+</span><b style="font-size:14px">WellNext for Pharmacy</b><span style="font-size:11px;color:#c7d6f5">ระบบบริหารจัดการร้านขายยา<br>เวอร์ชัน 1.0.14</span></div>
+</aside>
+<div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:10px;padding:10px 20px;background:#fff;border-bottom:1px solid #e3e8f0;flex-wrap:wrap">
+<button class="ic" aria-label="ย่อ/ขยายเมนู" style="border:0">≡</button>
+<span style="font-size:13px;color:#5b6577">สถานะ:</span>
+<div style="position:relative"><button onClick="{{ toggleStatus }}" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;font:inherit;font-size:13px;font-weight:700;cursor:pointer" aria-expanded="{{ statusOpen }}">● {{ statusLabel }} ▾</button>
+<template data-sc="if" value="{{ statusOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:40px;left:0;width:220px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,0.18);padding:6px;z-index:30;display:flex;flex-direction:column">
+<button onClick="{{ setReady }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#15803d;font-size:13px">● พร้อมรับคิว</b></button>
+<button onClick="{{ setBreak }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#c2410c;font-size:13px">● พักเบรก</b><br><span style="font-size:11px;color:#5b6577">ห้องที่คุยอยู่ยังคุยต่อได้</span></button>
+<button onClick="{{ setClosed }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#be123c;font-size:13px">● ปิดร้านชั่วคราว</b><br><span style="font-size:11px;color:#5b6577">ทั้งร้าน ไม่รับคิวใหม่</span></button>
+</div></template></div>
+<span class="badge" style="background:#f1f4f9;color:#111827;height:30px">คิว 0</span>
+<span style="flex:1"></span>
+<a href="R01-Login.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:999px;padding:4px 14px 4px 4px;text-decoration:none;color:#111827"><span style="width:32px;height:32px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="display:flex;flex-direction:column;line-height:16px"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">ผู้ดูแลร้านยา</span></span> ▾</a>
+</header>
+<main style="flex:1;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+ <div><h1 style="margin:0;font-size:26px">ภาพรวมทุกสาขา</h1><span style="font-size:13px;color:#5b6577">ข้อมูลรวมทุกสาขา เลือกช่วงวันที่และช่องทางรับยาได้จากตัวกรอง</span></div>
+ <div class="card" style="padding:14px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end"><label class="f"><span class="lb">ช่วงวันที่</span><select class="in" style="width:200px"><option>วันนี้ (02/12/2026)</option><option>7 วันล่าสุด</option><option>30 วันล่าสุด</option></select></label><div class="f"><span class="lb">ช่องทางรับยา</span><div style="display:flex;gap:4px;background:#f1f4f9;border-radius:10px;padding:3px" role="group" aria-label="ช่องทางรับยา"><template data-sc="for" list="{{ ch }}" as="c" hint-placeholder-count="3"><button class="{{ c.cls }}" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="border-radius:8px">{{ c.label }}</button></template></div></div><span style="flex:1"></span><span style="font-size:12px;color:#5b6577">ข้อมูลอัปเดต 23:16 น.</span></div>
+ <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+  <div style="padding:16px;border-right:1px solid #e3e8f0"><span style="font-size:12px;color:#5b6577">ยอดขายรวม</span><br><b style="font-size:26px">฿{{ sales }}</b></div>
+  <div style="padding:16px;border-right:1px solid #e3e8f0"><span style="font-size:12px;color:#5b6577">สาขา</span><br><b style="font-size:26px">25</b> <span style="font-size:12px;color:#5b6577">สาขา · เปิดร้าน <b>2</b> · ปิดร้าน <b>23</b></span></div>
+  <div style="padding:16px;border-right:1px solid #e3e8f0"><span style="font-size:12px;color:#5b6577">เภสัชกร</span><br><b style="font-size:26px">58</b> <span style="font-size:12px;color:#5b6577">คน · พร้อมรับคิว <b>1</b> · พักเบรก <b>0</b> · ออฟไลน์ <b>57</b></span></div>
+  <div style="padding:16px;border-right:1px solid #e3e8f0"><span style="font-size:12px;color:#5b6577">คิวเข้า</span><br><b style="font-size:26px">12</b> <span style="font-size:12px;color:#5b6577">คิว</span></div>
+  <div style="padding:16px"><span style="font-size:12px;color:#5b6577">ส่งมอบยาสำเร็จ</span><br><b style="font-size:26px;color:#1d5fd6">{{ orders }}</b> <span style="font-size:12px;color:#5b6577">ออเดอร์</span></div>
+ </div>
+ <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+  <b style="font-size:15px">ยอดขายแยกสาขา</b><span style="font-size:12px;color:#5b6577">02/12/2026 ยอดรวม ฿{{ sales }} สาขาที่ขายได้มากที่สุดคือ สุขใจฟาร์มาซี สาขาลาดพร้าว 71 (61.5%)</span>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+   <div role="img" aria-label="แผนภูมิวงกลมสัดส่วนยอดขาย: ลาดพร้าว 71 61.5 เปอร์เซ็นต์ รัชดา 38.5 เปอร์เซ็นต์" style="width:180px;height:180px;border-radius:999px;background:conic-gradient(#0b2a7a 0 61.5%,#1d5fd6 61.5% 100%);flex:0 0 180px"></div>
+   <div style="flex:1 1 520px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><thead><tr><th>อันดับ</th><th>สาขา</th><th style="text-align:right">ยอดขาย</th><th style="text-align:right">สัดส่วน</th><th style="text-align:right">ออเดอร์ที่ชำระ</th><th style="text-align:right">เฉลี่ยต่อออเดอร์</th></tr></thead><tbody>
+    <template data-sc="for" list="{{ branchSales }}" as="b" hint-placeholder-count="6"><tr><td>{{ b.i }}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:{{ b.c }};margin-right:6px"></span><b>{{ b.name }}</b> <template data-sc="if" value="{{ b.top }}" hint-placeholder-val="{{ false }}"><span class="badge" style="background:#eaf1ff;color:#1b44a8;height:20px;font-size:10px">ยอดขายสูงสุด</span></template></td><td style="text-align:right">฿{{ b.s }}</td><td style="text-align:right">{{ b.p }}</td><td style="text-align:right">{{ b.o }}</td><td style="text-align:right">฿{{ b.a }}</td></tr></template>
+    <tr><td></td><td><b>รวม</b></td><td style="text-align:right"><b>฿{{ sales }}</b></td><td style="text-align:right"><b>100%</b></td><td style="text-align:right"><b>{{ orders }}</b></td><td style="text-align:right"><b>฿91</b></td></tr>
+   </tbody></table></div>
+  </div>
+ </div>
+ <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap"><b style="font-size:15px">เปรียบเทียบรายสาขา</b><span style="font-size:12px;color:#5b6577">02/12/2026 เปิดอยู่ 2 จาก 25 สาขา</span></div>
+  <span style="font-size:12px;color:#5b6577">กดหัวคอลัมน์ “คิวเข้า” เพื่อเรียงลำดับ · คอลัมน์เภสัชกรนับซ้ำได้ เพราะบางคนประจำหลายสาขา</span>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:640px"><thead><tr><th>สาขา</th><th>เวลาเปิด</th><th>สถานะร้าน</th><th>เภสัชกร</th><th style="text-align:right">คิวเข้า ⌄</th></tr></thead><tbody>
+   <template data-sc="for" list="{{ cmp }}" as="c" hint-placeholder-count="5"><tr><td style="font-weight:600">{{ c.n }}</td><td>{{ c.h }}</td><td><span class="badge" style="background:{{ c.bg }};color:{{ c.fg }};height:22px;font-size:11px">{{ c.st }}</span></td><td>{{ c.ph }} คน<br><span style="font-size:11px;color:#5b6577">อยู่เวร {{ c.on }}</span></td><td style="text-align:right;font-weight:700">{{ c.q }}</td></tr></template>
+  </tbody></table></div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px">
+  <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><b style="font-size:15px">เภสัชกรทุกสาขา</b><span style="font-size:12px;color:#5b6577">ณ 23:16 น. พร้อมรับคิว 1 คน พักเบรก 0 คน ออฟไลน์ 57 คน · จำนวนเคสตามช่วงวันที่เลือก</span><table style="width:100%;border-collapse:collapse"><thead><tr><th>เภสัชกร</th><th>สถานะ</th><th style="text-align:right">เคส</th></tr></thead><tbody><template data-sc="for" list="{{ phs }}" as="p" hint-placeholder-count="6"><tr><td><b>{{ p.n }}</b><br><span style="font-size:11px;color:#5b6577">{{ p.sub }}</span></td><td><span class="badge" style="background:{{ p.bg }};color:{{ p.fg }};height:22px;font-size:11px">{{ p.st }}</span></td><td style="text-align:right">{{ p.c }}</td></tr></template></tbody></table></div>
+  <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">ยาที่สั่งมากที่สุด</b><div style="display:flex;gap:4px;background:#f1f4f9;border-radius:999px;padding:3px"><button class="chip chipOn" aria-pressed="true">จำนวนออเดอร์</button><button class="chip" aria-pressed="false">ยอดขาย</button></div></div><span style="font-size:12px;color:#5b6577">02/12/2026 จาก 2 ออเดอร์ที่ชำระแล้ว ยอดรวม ฿{{ sales }}</span><table style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>ยา</th><th style="text-align:right">ออเดอร์</th><th style="text-align:right">ยอดขาย</th></tr></thead><tbody><template data-sc="for" list="{{ tops }}" as="t" hint-placeholder-count="6"><tr><td>{{ t.i }}</td><td><b>{{ t.n }}</b><br><span style="font-size:11px;color:#5b6577">1 แพ็ก</span></td><td style="text-align:right">1</td><td style="text-align:right">฿{{ t.s }}</td></tr></template></tbody></table></div>
+ </div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+
+statusVals(){ const s = this.state.status || 'ready'; return { statusOpen: !!this.state.sOpen, statusLabel: { ready: 'ออนไลน์', brk: 'พักเบรก', closed: 'ปิดร้านชั่วคราว' }[s], toggleStatus: () => this.setState({ sOpen: !this.state.sOpen }), setReady: () => this.setState({ status: 'ready', sOpen: false }), setBreak: () => this.setState({ status: 'brk', sOpen: false }), setClosed: () => this.setState({ status: 'closed', sOpen: false }) }; }
+
+constructor(p){ super(p); this.state = { ch: 'all' }; }
+renderVals() {
+const st = this.state;
+const B = [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71',112,'61.5%',1,112,'#0b2a7a'],['สุขใจฟาร์มาซี สาขารัชดา',70,'38.5%',1,70,'#1d5fd6'],['สุขใจฟาร์มาซี สาขาเสนานิคม',0,'0.0%',0,0,'#0f766e'],['สุขใจฟาร์มาซี สาขาโรงพยาบาลเวชศาสตร์',0,'0.0%',0,0,'#f59e0b'],['สุขใจฟาร์มาซี สาขาบางนา',0,'0.0%',0,0,'#94a3b8'],['สุขใจฟาร์มาซี สาขาขุนซ่อง',0,'0.0%',0,0,'#7e22ce']];
+return Object.assign(this.statusVals(), {
+  ch: [['all','ทั้งหมด'],['del','จัดส่ง'],['pick','รับที่ร้าน']].map(([id, label]) => ({ label, on: st.ch === id, cls: st.ch === id ? 'chip chipOn' : 'chip', pick: () => this.setState({ ch: id }) })),
+  sales: st.ch === 'pick' ? '0' : '182', orders: st.ch === 'pick' ? 0 : 2,
+  branchSales: B.map(([name, s, p, o, a, c], i) => ({ i: i + 1, name, s, p, o, a, c, top: i === 0 })),
+  cmp: [['สุขใจฟาร์มาซี สาขารัชดา','10:00–20:00 น.','เปิดร้าน',8,0,5],['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','08:00–22:00 น.','เปิดร้าน',6,0,1],['สุขใจฟาร์มาซี สาขาเสนานิคม','10:00–21:00 น.','ปิดร้าน',9,1,1],['สุขใจฟาร์มาซี สาขาโรงพยาบาลเวชศาสตร์','08:00–19:00 น.','ปิดร้าน',3,1,0],['สุขใจฟาร์มาซี สาขาบางนา','10:00–21:00 น.','ปิดร้าน',3,1,0]].map(([n, h, s, ph, on, q]) => ({ n, h, st: s, ph, on, q, bg: s === 'เปิดร้าน' ? '#e9f9ef' : '#f1f4f9', fg: s === 'เปิดร้าน' ? '#15803d' : '#5b6577' })),
+  phs: [['จุฑามาศ นิ่มคำ','ประจำ 29 สาขา','พร้อมรับคิว',1],['ภัทร์ธีรา จรัญพิพัฒน์กุล','สาขาลาดพร้าว 71 · เวร 10:00–20:00 น.','ออฟไลน์',1],['วราพร ฤทธิยา','สาขารัชดา · เวร 10:00–20:00 น.','ออฟไลน์',1],['วาสนา เปลี่ยนสาย','ประจำ 14 สาขา','ออฟไลน์',0],['พิชชารัตน์ แดงสด','ประจำ 20 สาขา','ออฟไลน์',0],['ณัฐณิชา สังข์เกษม','สาขาเสนานิคม · เวร 08:00–20:00 น.','ออฟไลน์',0]].map(([n, sub, st2, c]) => ({ n, sub, st: st2, c, bg: st2 === 'พร้อมรับคิว' ? '#e9f9ef' : '#f1f4f9', fg: st2 === 'พร้อมรับคิว' ? '#15803d' : '#5b6577' })),
+  tops: [['Ibuprofen 400 mg (10 เม็ด)',98],['Paracetamol 650 mg (10 เม็ด)',48],['ยาลดกรด ชนิดน้ำ (ซอง)',37],['ยาหอมบรรเทาอาการวิงเวียน',23],['Paracetamol 500 mg (10 เม็ด)',14],['ยาอมบรรเทาอาการเจ็บคอ',10]].map(([n, s], i) => ({ i: i + 1, n, s }))
+});
+}
+}
+</script>
+</body>
+</html>

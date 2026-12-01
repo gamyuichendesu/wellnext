@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — กำลังหาเภสัชกรให้คุณ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.bp{background:#1d5fd6;color:#fff}.bp:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#111827;border:1px solid #c9d2e0}
+.demo{flex:1;min-height:34px;border:1px solid #8a97ab;border-radius:999px;background:#fff;font:inherit;font-size:11px;font-weight:600;color:#111827;cursor:pointer}
+.demoOn{background:#111827;border-color:#111827;color:#fff}
+.ill{width:110px;height:110px;border-radius:999px;border:6px solid #eaf1ff;display:flex;align-items:center;justify-content:center;position:relative}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+  </header>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid #e3e8f0">
+    <a href="P10-ChatList.dc.html" style="color:#111827;text-decoration:none;font-weight:700;font-size:15px;min-height:40px;display:flex;align-items:center">‹ แชทปรึกษาเภสัชกร</a>
+    <a href="P10-ChatList.dc.html" style="height:36px;padding:0 14px;border-radius:999px;border:1px solid #c9d2e0;display:flex;align-items:center;color:#111827;text-decoration:none;font-size:13px;font-weight:600">ยกเลิก</a>
+  </div>
+
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px">
+    <section style="width:100%;background:#fff;border:1px solid #e3e8f0;border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,0.06)">
+      <template data-sc="if" value="{{ isWaiting }}" hint-placeholder-val="{{ true }}">
+        <span class="ill"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0b2a7a" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0116 0"></path></svg><span style="position:absolute;right:-2px;bottom:6px;width:30px;height:30px;border-radius:999px;background:#1d5fd6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">···</span></span>
+        <h1 style="margin:6px 0 0;font-size:18px">กำลังหาเภสัชกรให้คุณ</h1>
+        <span style="font-size:13px;line-height:21px;color:#5b6577">ระบบกำลังจับคู่กับร้านยาที่เปิดอยู่ใกล้คุณ เราจะพาเข้าห้องแชททันทีที่มีเภสัชกรรับคำขอ</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #c9d2e0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;color:#0b2a7a">◷ โดยปกติใช้เวลาไม่กี่นาที · {{ timer }}</span>
+      </template>
+      <template data-sc="if" value="{{ isTimeout }}" hint-placeholder-val="{{ false }}">
+        <span class="ill" style="border-color:#fff4e8;color:#c2410c;font-size:40px;font-weight:700">!</span>
+        <h1 style="margin:6px 0 0;font-size:18px">ยังไม่มีเภสัชกรรับคำขอ</h1>
+        <span style="font-size:13px;line-height:21px;color:#5b6577">ครบเวลารอแล้ว ระบบส่งต่อไปร้านถัดไปได้ หรือคุณเลือกร้านเอง ข้อมูลที่กรอกไว้ใช้ต่อได้ทันที</span>
+        <button class="btn bp" onClick="{{ retry }}">หาร้านยาใหม่อีกครั้ง</button><a class="btn bs" href="P02-NearbyStores.dc.html">เลือกร้านยาเอง</a>
+      </template>
+      <template data-sc="if" value="{{ isRejected }}" hint-placeholder-val="{{ false }}">
+        <span class="ill" style="border-color:#fff0f2;color:#be123c;font-size:36px;font-weight:700">✕</span>
+        <h1 style="margin:6px 0 0;font-size:18px">ร้านไม่สะดวกรับคำขอ</h1>
+        <span style="font-size:13px;line-height:21px;color:#5b6577;background:#f5f7fb;border-radius:12px;padding:10px 12px">หมายเหตุจากร้าน: “ขณะนี้เภสัชกรติดให้บริการหน้าร้าน แนะนำให้ปรึกษาร้านอื่นก่อนค่ะ”</span>
+        <button class="btn bp" onClick="{{ retry }}">หาร้านยาใหม่อีกครั้ง</button><a class="btn bs" href="P02-NearbyStores.dc.html">เลือกร้านยาเอง</a>
+      </template>
+      <template data-sc="if" value="{{ isAccepted }}" hint-placeholder-val="{{ false }}">
+        <span class="ill" style="border-color:#e9f9ef;color:#15803d;font-size:40px;font-weight:700">✓</span>
+        <h1 style="margin:6px 0 0;font-size:18px">เภสัชกรรับคำขอแล้ว</h1>
+        <span style="font-size:13px;color:#5b6577">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</span>
+        <a class="btn bp" href="P06-ConsultChat.dc.html">เข้าห้องแชท</a>
+      </template>
+    </section>
+  </div>
+
+  <div style="padding:10px 14px 14px;border-top:1px dashed #8a97ab;background:#fff;display:flex;flex-direction:column;gap:6px">
+    <span style="font-size:11px;font-weight:600;color:#5b6577">ดูสถานะอื่น (สำหรับรีวิวดีไซน์)</span>
+    <div style="display:flex;gap:6px"><template data-sc="for" list="{{ modes }}" as="m" hint-placeholder-count="4"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.label }}</button></template></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { mode: 'waiting', sec: 300 }; }
+componentDidMount(){ this.t = setInterval(() => { if (this.state.mode !== 'waiting') return; const s = this.state.sec - 1; this.setState(s <= 0 ? { sec: 0, mode: 'timeout' } : { sec: s }); }, 1000); }
+componentWillUnmount(){ clearInterval(this.t); }
+renderVals() {
+const m = this.state.mode, s = this.state.sec;
+return {
+  isWaiting: m === 'waiting', isTimeout: m === 'timeout', isRejected: m === 'rejected', isAccepted: m === 'accepted',
+  timer: 'เหลือ ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+  retry: () => this.setState({ mode: 'waiting', sec: 300 }),
+  modes: [['waiting','รอคิว'],['timeout','หมดเวลา'],['rejected','ร้านปฏิเสธ'],['accepted','รับคิวแล้ว']].map(([id, label]) => ({ label, on: m === id, cls: m === id ? 'demo demoOn' : 'demo', pick: () => this.setState({ mode: id, sec: 300 }) }))
+};
+}
+}
+</script>
+</body>
+</html>

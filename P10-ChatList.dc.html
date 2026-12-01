@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — แชทปรึกษาเภสัชกร</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.row{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #e3e8f0;text-decoration:none;color:#111827;align-items:flex-start}
+.row:hover{background:#f5f7fb;color:#111827}
+.av{flex:0 0 44px;height:44px;border-radius:999px;background:#f1f4f9;color:#5b6577;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:#f1f4f9;color:#5b6577;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#fff;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+  </header>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e3e8f0"><h1 style="margin:0;font-size:17px">แชทปรึกษาเภสัชกร</h1><a href="P04-ConsultForm.dc.html" style="height:36px;padding:0 14px;border-radius:999px;background:#0b2a7a;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;text-decoration:none">+ ปรึกษาใหม่</a></div>
+  <div style="flex:1;overflow-y:auto">
+    <a class="row" href="P06-ConsultChat.dc.html" style="background:#f5f9ff"><span class="av" style="background:#eaf1ff;color:#0b2a7a">ณศ</span><span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="display:flex;justify-content:space-between"><b style="font-size:14px">ภก.ณัฐพล ศรีสวัสดิ์</b><span style="font-size:11px;color:#5b6577">14:06</span></span><span style="font-size:12px;color:#5b6577">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</span><span class="tag" style="background:#e9f9ef;color:#15803d;align-self:flex-start">กำลังปรึกษา</span></span></a>
+    <template data-sc="for" list="{{ rows }}" as="r" hint-placeholder-count="6">
+      <a class="row" href="P06-ConsultChat.dc.html"><span class="av">{{ r.ini }}</span><span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="display:flex;justify-content:space-between"><b style="font-size:14px">{{ r.name }}</b><span style="font-size:11px;color:#5b6577">{{ r.d }}</span></span><span class="tag" style="align-self:flex-start">⊘ {{ r.st }}</span></span><span aria-hidden="true" style="color:#8a97ab">···</span></a>
+    </template>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = [['วร','ภญ.วรรณา ทองดี','01/10','ปิดอัตโนมัติ'],['พด','ภญ.พิชชารัตน์ แดงสด','23/11','เภสัชกรจบการสนทนาแล้ว'],['พด','ภญ.พิชชารัตน์ แดงสด','23/11','เภสัชกรจบการสนทนาแล้ว'],['ณศ','ภก.ณัฐพล ศรีสวัสดิ์','15/11','เภสัชกรจบการสนทนาแล้ว'],['พด','ภญ.พิชชารัตน์ แดงสด','02/11','เภสัชกรจบการสนทนาแล้ว'],['วร','ภญ.วรรณา ทองดี','20/10','ปิดอัตโนมัติ']];
+return { rows: R.map(([ini, name, d, st]) => ({ ini, name, d, st })) };
+}
+}
+</script>
+</body>
+</html>

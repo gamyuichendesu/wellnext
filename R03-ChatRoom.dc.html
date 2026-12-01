@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext for Pharmacy — ห้องแชท</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:10px;color:#dbe6ff;text-decoration:none;font-size:14px;font-weight:500;border:0;background:none;font-family:inherit;cursor:pointer;width:100%;text-align:left;box-sizing:border-box}
+.nav:hover{background:#1b44a8;color:#fff}
+.navOn{background:#1b44a8;color:#fff;font-weight:700}
+.cnt{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.bp{background:#0b2a7a;color:#fff}.bp:hover{background:#1b44a8;color:#fff}
+.bb{background:#1d5fd6;color:#fff}.bb:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#0b2a7a;border:1px solid #c9d2e0}.bs:hover{background:#eaf1ff;color:#0b2a7a}
+.bd{background:#fff;color:#be123c;border:1px solid #fecdd3}.bd:hover{background:#fff0f2}
+.bg{background:#15803d;color:#fff}
+.bdis{background:#c9d2e0;color:#fff;cursor:not-allowed}
+.in{min-height:40px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;color:#111827;background:#fff;width:100%}
+.lb{font-size:12px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,0.06)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#5b6577}
+.chip{min-height:34px;padding:0 14px;border-radius:999px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#5b6577;cursor:pointer}
+.chipOn{background:#0b2a7a;color:#fff}
+th{font-size:12px;font-weight:600;color:#5b6577;text-align:left;padding:12px 14px;background:#f5f7fb;white-space:nowrap}
+td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:middle}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.dlg{width:100%;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(15,23,42,0.25);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
+.x{width:36px;height:36px;border-radius:999px;border:0;background:#f1f4f9;cursor:pointer;font-size:14px}
+.ic{width:36px;height:36px;border-radius:10px;border:1px solid #e3e8f0;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#0b2a7a}
+
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;display:flex;flex-wrap:wrap;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827">
+<aside style="flex:1 1 248px;max-width:100%;background:#0b2a7a;color:#fff;padding:18px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 18px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"></rect><path d="M20 10v20M10 20h20" stroke="#0b2a7a" stroke-width="4" stroke-linecap="round"></path></svg><span style="font-size:19px;font-weight:700">WellNext</span></div>
+<a class="nav navOn" href="R03-ChatRoom.dc.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"></path></svg>ห้องแชท<span class="cnt">1</span></a>
+<a class="nav" href="R04-Pickup.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 016 0"></path></svg>รับยาที่ร้าน</a>
+<a class="nav" href="R05-Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path></svg>คลังยา</a>
+<a class="nav" href="R06-QueueHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>ประวัติคิวปรึกษา</a>
+<a class="nav" href="R07-DispenseHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg>ประวัติการจ่ายยา</a>
+<a class="nav" href="R08-Admin.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>จัดการผู้ใช้งาน</a>
+<a class="nav" href="R08-Admin.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"></path><path d="M9 21v-6h6v6"></path></svg>จัดการสาขาร้านยา</a>
+<a class="nav" href="R09-Overview.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>ภาพรวมทุกสาขา</a>
+<span style="flex:1;min-height:24px"></span>
+<div style="background:#123a96;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center"><span style="width:32px;height:32px;border-radius:8px;background:#1b44a8;display:flex;align-items:center;justify-content:center">+</span><b style="font-size:14px">WellNext for Pharmacy</b><span style="font-size:11px;color:#c7d6f5">ระบบบริหารจัดการร้านขายยา<br>เวอร์ชัน 1.0.14</span></div>
+</aside>
+<div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:10px;padding:10px 20px;background:#fff;border-bottom:1px solid #e3e8f0;flex-wrap:wrap">
+<button class="ic" aria-label="ย่อ/ขยายเมนู" style="border:0">≡</button>
+<span style="font-size:13px;color:#5b6577">สถานะ:</span>
+<div style="position:relative"><button onClick="{{ toggleStatus }}" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;font:inherit;font-size:13px;font-weight:700;cursor:pointer" aria-expanded="{{ statusOpen }}">● {{ statusLabel }} ▾</button>
+<template data-sc="if" value="{{ statusOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:40px;left:0;width:220px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,0.18);padding:6px;z-index:30;display:flex;flex-direction:column">
+<button onClick="{{ setReady }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#15803d;font-size:13px">● พร้อมรับคิว</b></button>
+<button onClick="{{ setBreak }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#c2410c;font-size:13px">● พักเบรก</b><br><span style="font-size:11px;color:#5b6577">ห้องที่คุยอยู่ยังคุยต่อได้</span></button>
+<button onClick="{{ setClosed }}" style="text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer"><b style="color:#be123c;font-size:13px">● ปิดร้านชั่วคราว</b><br><span style="font-size:11px;color:#5b6577">ทั้งร้าน ไม่รับคิวใหม่</span></button>
+</div></template></div>
+<div style="position:relative"><button onClick="{{ toggleQ }}" aria-expanded="{{ qOpen }}" style="height:30px;padding:0 12px;border-radius:999px;border:1px solid {{ qBd }};background:{{ qBg }};color:{{ qFg }};font:inherit;font-size:12px;font-weight:700;cursor:pointer">คิว {{ qCount }}{{ qTimer }}</button>
+<template data-sc="if" value="{{ qOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:38px;left:0;width:280px;background:#fff;border:1px solid #e3e8f0;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,0.18);z-index:30;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff4e8;border-bottom:2px solid #f59e0b"><b style="font-size:13px">คิวรอรับบริการ</b><span class="badge" style="background:#fff;color:#c2410c;height:20px;font-size:11px">เหลือ {{ qClock }}</span></div>
+<template data-sc="if" value="{{ hasQ }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;align-items:center;padding:12px 14px"><span style="width:36px;height:36px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">ระบบจัดคิวให้ · รอมาแล้ว 1 นาที</span><span style="height:4px;border-radius:999px;background:#e3e8f0;margin-top:4px;overflow:hidden"><span style="display:block;height:100%;width:{{ qPct }};background:#1d5fd6"></span></span></span><button class="btn bp" style="min-height:32px;padding:0 10px" onClick="{{ openAccept }}">รับคิว</button></div></template>
+<template data-sc="if" value="{{ noQ }}" hint-placeholder-val="{{ false }}"><div style="padding:14px;font-size:12px;color:#5b6577;text-align:center">ไม่มีคิวรอ</div></template>
+<div style="text-align:center;padding:8px;border-top:1px solid #e3e8f0;font-size:12px;font-weight:700">ดูคิวทั้งหมด</div></div></template></div>
+<span style="flex:1"></span>
+<a href="R01-Login.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:999px;padding:4px 14px 4px 4px;text-decoration:none;color:#111827"><span style="width:32px;height:32px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="display:flex;flex-direction:column;line-height:16px"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">ผู้ดูแลร้านยา</span></span> ▾</a>
+</header>
+<div style="flex:1;display:flex;flex-wrap:wrap;min-height:900px;position:relative">
+ <section style="flex:1 1 260px;max-width:100%;background:#fff;border-right:1px solid #e3e8f0;display:flex;flex-direction:column;min-width:0">
+  <div style="padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:0;font-size:17px">กำลังให้คำปรึกษา</h1><button class="ic" aria-label="ย่อรายการ" style="border:0">‹</button></div>
+   <div style="display:flex;gap:4px;background:#f1f4f9;border-radius:999px;padding:3px" role="tablist"><button role="tab" aria-selected="true" class="chip chipOn" style="flex:1">กำลังปรึกษา ({{ activeCount }})</button><button role="tab" aria-selected="false" class="chip" style="flex:1">จบแล้ว (170)</button></div>
+   <div style="display:flex;gap:6px"><input class="in" aria-label="ค้นหาลูกค้า" placeholder="ค้นหาชื่อลูกค้า หรือเบอร์โทร"><button class="ic" aria-label="ตัวกรองสถานะ">⏷</button></div>
+  </div>
+  <template data-sc="if" value="{{ hasChat }}" hint-placeholder-val="{{ true }}">
+   <span style="font-size:13px;font-weight:700;padding:4px 14px">กำลังให้ปรึกษา (1)</span>
+   <div style="display:flex;gap:10px;padding:12px 14px;background:#eaf1ff;margin:4px 8px;border-radius:12px"><span style="width:36px;height:36px;border-radius:999px;background:#fff;color:#5b6577;display:flex;align-items:center;justify-content:center;position:relative">จน<span style="position:absolute;right:0;bottom:0;width:9px;height:9px;border-radius:999px;background:#15803d;border:2px solid #fff"></span></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="display:flex;justify-content:space-between"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">23:02</span></span><span style="font-size:11px;color:#5b6577">{{ lastMsg }}</span><span class="badge" style="height:20px;font-size:10px;align-self:flex-start;background:{{ stBg }};color:{{ stFg }}">{{ stText }}</span></span></div>
+  </template>
+  <template data-sc="if" value="{{ noChat }}" hint-placeholder-val="{{ false }}"><span style="text-align:center;font-size:12px;color:#5b6577;padding:20px">ไม่พบประวัติการปรึกษา</span></template>
+ </section>
+
+ <section style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;background:#fff">
+  <template data-sc="if" value="{{ noChat }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#5b6577;padding:40px"><span style="font-size:40px;color:#c9d2e0">···</span><b style="font-size:17px;color:#111827">ระบบให้คำปรึกษาสำหรับเภสัชกร</b><span style="font-size:13px">กรุณาเลือกรายชื่อลูกค้าจากรายการด้านซ้าย<br>เพื่อเริ่มการพูดคุยและให้คำปรึกษา</span></div></template>
+  <template data-sc="if" value="{{ hasChat }}" hint-placeholder-val="{{ true }}">
+   <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #e3e8f0"><span style="width:36px;height:36px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:{{ stFg }}">{{ stText }}</span></span><button class="ic" aria-label="วิดีโอคอล" onClick="{{ openCall }}" style="background:#eaf1ff;border:0">▶</button><button class="ic" aria-label="ส่งต่อ / จบการสนทนา" onClick="{{ endChat }}">⎋</button></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 16px;border-bottom:1px solid #e3e8f0"><span class="badge" style="background:#f1f4f9;color:#111827">ไม่แพ้ยา</span><span class="badge" style="background:#f1f4f9;color:#111827">ยาที่ใช้: วิตามิน Biotin+Zinc</span><span class="badge" style="background:#f1f4f9;color:#111827">หญิง · 30 ปี · 70 กก. · 158 ซม.</span><span style="flex:1"></span><button class="ic" aria-expanded="{{ showHealth }}" aria-label="ข้อมูลสุขภาพ" onClick="{{ toggleHealth }}" style="width:auto;padding:0 10px;height:30px;font-size:12px">ข้อมูลสุขภาพ {{ hArrow }}</button></div>
+   <template data-sc="if" value="{{ showHealth }}" hint-placeholder-val="{{ false }}"><div style="margin:10px 16px 0;border:1px solid #e3e8f0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(15,23,42,0.12)">
+     <div style="background:#fff0f2;border:1px solid #fecdd3;border-radius:10px;padding:10px 12px;font-size:12px;display:grid;grid-template-columns:90px 1fr;gap:4px"><b style="grid-column:1/-1;color:#be123c">ต้องระวังเวลาเลือกยา</b><span style="color:#5b6577">แพ้ยา</span><b>ไม่มี</b><span style="color:#5b6577">โรคประจำตัว</span><b>ไม่มี</b><span style="color:#5b6577">ยาที่ใช้อยู่</span><b>วิตามิน Biotin+Zinc</b></div>
+     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12px"><div style="border:1px solid #e3e8f0;border-radius:10px;padding:10px;display:grid;grid-template-columns:70px 1fr;gap:4px"><b style="grid-column:1/-1">ข้อมูลทั่วไป</b><span style="color:#5b6577">เพศ</span><b>หญิง</b><span style="color:#5b6577">อายุ</span><b>30 ปี</b><span style="color:#5b6577">น้ำหนัก</span><b>70 กก.</b><span style="color:#5b6577">ส่วนสูง</span><b>158 ซม.</b></div><div style="border:1px solid #e3e8f0;border-radius:10px;padding:10px;display:grid;grid-template-columns:80px 1fr;gap:4px"><b style="grid-column:1/-1">พฤติกรรม</b><span style="color:#5b6577">สูบบุหรี่</span><b>เคยสูบ (เลิกแล้ว)</b><span style="color:#5b6577">ดื่มแอลกอฮอล์</span><b>เป็นครั้งคราว</b></div></div>
+     <span style="font-size:11px;color:#5b6577">รับบริการล่าสุด 20/09/2026</span></div></template>
+   <div style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff">
+     <span style="align-self:center;font-size:11px;color:#5b6577;background:#f1f4f9;border-radius:999px;padding:3px 10px">วันนี้</span>
+     <div style="align-self:flex-start;background:#f1f4f9;border-radius:14px 14px 14px 4px;padding:8px 14px;font-size:14px">เจ็บคอกับไอ 2 วัน ไม่มีไข้ค่ะ</div><span style="font-size:10px;color:#8a97ab">23:00 น.</span>
+     <div style="align-self:flex-end;background:#0b2a7a;color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:14px">รับทราบครับ ขอวิดีโอคอลดูคอสักครู่นะครับ</div><span style="font-size:10px;color:#8a97ab;align-self:flex-end">23:00 น. ✓</span>
+     <template data-sc="if" value="{{ callMade }}" hint-placeholder-val="{{ false }}"><div style="align-self:flex-end;display:flex;gap:10px;align-items:center;border:1px solid #e3e8f0;border-radius:14px;padding:10px 14px;background:#f5f9ff"><span class="ic" style="border:0;background:#eaf1ff">▶</span><span style="display:flex;flex-direction:column"><b style="font-size:13px">สร้างห้องสนทนาทางวิดีโอแล้ว</b><span style="font-size:11px;color:#5b6577">{{ callNote }}</span></span></div></template>
+     <template data-sc="if" value="{{ isSentOrAfter }}" hint-placeholder-val="{{ false }}">
+      <span style="align-self:center;font-size:11px;color:#8a97ab">— เภสัชกรแนะนำยา —</span>
+      <div style="align-self:stretch;border:1px solid #e3e8f0;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:520px;margin-left:auto">
+        <span style="font-size:13px"><b style="color:#1d5fd6">คำแนะนำและจ่ายยา</b> · โดย จุฑามาศ นิ่มคำ</span>
+        <template data-sc="for" list="{{ items }}" as="it" hint-placeholder-count="1"><div style="display:flex;justify-content:space-between;background:#f5f7fb;border-radius:10px;padding:10px"><span><b style="font-size:13px">{{ it.name }}</b><br><span style="font-size:11px;color:#5b6577">{{ it.use }}</span></span><span style="font-size:12px;color:#5b6577">จำนวน {{ it.qty }}</span></div></template>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#5b6577"><span>ค่ายา ({{ itemCount }} รายการ)</span><span>฿{{ full }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#15803d"><span>ส่วนลดของร้าน</span><span>-฿{{ disc }}</span></div>
+        <div style="display:flex;justify-content:space-between"><b>ยอดสุทธิ</b><b style="font-size:17px">฿{{ net }}</b></div>
+        <div style="background:#eaf1ff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px"><b style="font-size:13px">ส่งรายการยาไปยังลูกค้าแล้ว</b><span style="font-size:12px;color:#5b6577">กรุณาให้ลูกค้ายืนยันและสั่งซื้อรายการยาตามที่แนะนำ</span><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn bs" style="min-height:32px" onClick="{{ openPrint }}">พิมพ์ใบสรุป</button><button class="btn bs" style="min-height:32px" onClick="{{ editRx }}">แก้ไข</button><button class="btn bd" style="min-height:32px" onClick="{{ delRx }}">ลบ</button></div></div>
+      </div>
+     </template>
+     <template data-sc="if" value="{{ isPaid }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;font-size:12px;font-weight:700;color:#15803d;background:#e9f9ef;border-radius:999px;padding:4px 12px">ลูกค้าชำระเงินแล้ว · QR พร้อมเพย์</span></template>
+     <template data-sc="if" value="{{ isEnded }}" hint-placeholder-val="{{ false }}"><span style="align-self:center;font-size:12px;font-weight:700;color:#15803d;background:#e9f9ef;border-radius:999px;padding:4px 12px">✓ การปรึกษาเสร็จสิ้นแล้ว</span></template>
+   </div>
+   <template data-sc="if" value="{{ notEnded }}" hint-placeholder-val="{{ true }}"><div style="border-top:1px solid #e3e8f0;padding:8px 16px 12px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px;align-items:center;font-size:12px;color:#5b6577">คีย์ลัด: <button class="ic" style="width:28px;height:28px" aria-label="เพิ่มคีย์ลัด">+</button></div><div style="display:flex;gap:8px"><input class="in" aria-label="พิมพ์ข้อความ" placeholder="พิมพ์ข้อความ..." style="border-radius:999px"><button class="ic" aria-label="แนบไฟล์">⎘</button><button class="ic" aria-label="แนบรูป">▣</button><button class="btn bb" style="border-radius:999px" aria-label="ส่ง">➤</button></div></div></template>
+   <template data-sc="if" value="{{ isEnded }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid #e3e8f0;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f0fdf4"><span style="font-size:13px;color:#15803d">✓ การปรึกษาเสร็จสิ้นแล้ว — อ่านย้อนหลังได้ แต่ส่งข้อความไม่ได้</span><button class="btn bp" onClick="{{ reopen }}">เปิดคุยต่อ</button></div></template>
+  </template>
+ </section>
+
+ <section style="flex:1 1 360px;max-width:100%;background:#fff;border-left:1px solid #e3e8f0;display:flex;flex-direction:column;min-width:0">
+  <template data-sc="if" value="{{ noChat }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:#5b6577;padding:30px"><span style="font-size:36px;color:#c9d2e0">▤</span><b style="color:#111827">เมนูสั่งยายังไม่เปิดใช้งาน</b><span style="font-size:12px">กรุณาเลือกรายชื่อลูกค้าจากรายการด้านซ้าย<br>เพื่อดำเนินการสั่งยา</span></div></template>
+  <template data-sc="if" value="{{ isEnded }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:#5b6577;padding:30px"><span style="font-size:30px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg></span><b style="color:#111827">การปรึกษานี้สิ้นสุดแล้ว</b><span style="font-size:12px">ออกใบสั่งยาเพิ่มหรือแก้ไขไม่ได้แล้ว ใบสั่งยาที่เคยออกในห้องนี้ดูได้ที่ประวัติการสั่งยา</span><a class="btn bs" href="R07-DispenseHistory.dc.html">ดูประวัติการสั่งยา</a></div></template>
+  <template data-sc="if" value="{{ showRx }}" hint-placeholder-val="{{ true }}">
+   <div style="display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #e3e8f0"><div style="flex:1;display:flex;gap:4px;background:#f1f4f9;border-radius:999px;padding:3px" role="tablist"><template data-sc="for" list="{{ rxTabs }}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{ t.on }}" class="{{ t.cls }}" style="flex:1" onClick="{{ t.pick }}">{{ t.label }} <span style="opacity:.8">{{ t.n }}</span></button></template></div><button class="ic" aria-label="ขยายหน้าจอใบสั่งยา">⤢</button></div>
+
+   <template data-sc="if" value="{{ isRxTab }}" hint-placeholder-val="{{ true }}">
+   <div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;position:relative">
+    <div style="display:flex;gap:6px"><button onClick="{{ toggleSearch }}" class="in" style="text-align:left;color:#5b6577;cursor:pointer;border-color:{{ searchBd }}">⌕ พิมพ์ชื่อยา ชื่อสามัญ รหัสยา หรือบาร์โค้ด</button><button class="ic" aria-label="สแกนบาร์โค้ด">⌗</button></div>
+    <template data-sc="if" value="{{ searchOpen }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #e3e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,0.14);overflow:hidden">
+      <template data-sc="for" list="{{ results }}" as="r" hint-placeholder-count="5"><button onClick="{{ r.pick }}" style="display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f1f4f9;background:#fff;padding:9px 12px;font:inherit;cursor:pointer"><b style="font-size:13px">{{ r.name }}</b><br><span style="font-size:11px;color:#5b6577">{{ r.meta }} · ฿{{ r.price }} · </span><span style="font-size:11px;font-weight:700;color:{{ r.stockFg }}">คงเหลือ {{ r.stock }}</span></button></template></div></template>
+    <template data-sc="if" value="{{ hasPick }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #c7d8f5;background:#f5f9ff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between"><span><b style="font-size:14px">{{ pickName }}</b><br><span style="font-size:11px;color:#5b6577">{{ pickMeta }}</span><br><span style="font-size:11px;color:#15803d;font-weight:700">● คงเหลือ {{ pickStock }}</span></span><button class="x" aria-label="ยกเลิกยาที่เลือก" onClick="{{ cancelPick }}">✕</button></div>
+      <label class="f"><span class="lb">จำนวน *</span><input class="in" value="1"></label>
+      <div class="f"><span class="lb">ราคา <span style="font-weight:400;color:#5b6577">เต็ม ฿{{ pickPrice }}</span></span><div style="display:flex;gap:6px;align-items:center"><input class="in" aria-label="ส่วนลดเปอร์เซ็นต์" value="0" style="width:90px">%<span>→</span><input class="in" aria-label="ราคาสุทธิ" value="{{ pickPrice }}"></div></div>
+      <label class="f"><span class="lb">ข้อบ่งใช้</span><input class="in" placeholder="เช่น แก้ปวด ลดไข้"></label>
+      <label class="f"><span class="lb">วิธีใช้</span><input class="in" value="{{ pickUse }}"></label>
+      <label class="f"><span class="lb">คำเตือน / ข้อควรระวัง</span><input class="in" placeholder="เช่น ห้ามดื่มสุรา ง่วงซึม"></label>
+      <div style="display:flex;gap:8px"><button class="btn bs" style="flex:1" onClick="{{ cancelPick }}">ยกเลิก</button><button class="btn bb" style="flex:1" onClick="{{ addPick }}">+ เพิ่มรายการยา</button></div>
+    </div></template>
+    <div style="display:flex;justify-content:space-between;font-size:13px"><b>รายการยา</b><span style="color:#5b6577">{{ itemCount }} รายการ</span></div>
+    <template data-sc="if" value="{{ emptyRx }}" hint-placeholder-val="{{ true }}"><div style="border:1px dashed #c9d2e0;border-radius:12px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px"><b style="font-size:13px">ยังไม่มียาในใบนี้</b><span style="font-size:11px;color:#5b6577">พิมพ์ชื่อยาในช่องค้นหาด้านบน หรือเริ่มจากใบเดิมของลูกค้า</span><button class="btn bs" style="justify-content:space-between" onClick="{{ copyLast }}">⎘ คัดลอกจากใบล่าสุด <span style="font-weight:400;color:#5b6577">08/10/2026 · 1 รายการ</span></button><button class="btn bs" style="justify-content:space-between" onClick="{{ toHistory }}">☰ เลือกจากประวัติ <span style="font-weight:400;color:#5b6577">11 ใบ</span></button></div></template>
+    <template data-sc="for" list="{{ items }}" as="it" hint-placeholder-count="0"><div style="border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between"><span><b style="font-size:13px">{{ it.name }}</b><br><span class="code">รหัส {{ it.code }} · {{ it.qty }}</span></span><span style="text-align:right"><s style="font-size:11px;color:#8a97ab">฿{{ it.full }}</s><br><b>฿{{ it.net }}</b></span></div><span style="background:#f5f7fb;border-radius:8px;padding:4px 8px;font-size:11px;color:#5b6577">{{ it.use }}</span></div></template>
+   </div>
+   <div style="border-top:1px solid #e3e8f0;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;gap:6px"><button class="btn bs" style="flex:1;min-height:34px;font-size:12px;justify-content:space-between" onClick="{{ openAdvice }}">คำแนะนำถึงลูกค้า <span class="badge" style="background:#eaf1ff;color:#1b44a8;height:18px;font-size:10px">เฉพาะลูกค้า</span></button><button class="btn bs" style="flex:1;min-height:34px;font-size:12px;justify-content:space-between" onClick="{{ openNote }}">บันทึกภายใน <span class="badge" style="background:#f3e8ff;color:#7e22ce;height:18px;font-size:10px">เฉพาะร้าน</span></button></div>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#f5f7fb;border-radius:12px;padding:8px;text-align:center;font-size:10px;color:#5b6577"><span>รายการ<br><b style="font-size:13px;color:#111827">{{ itemCount }}</b></span><span>ราคาเต็ม<br><b style="font-size:13px;color:#111827">฿{{ full }}</b></span><span>ส่วนลด<br><b style="font-size:13px;color:#15803d">-฿{{ disc }}</b></span><span>ค่าส่ง<br><b style="font-size:12px;color:#111827">คิดตอนชำระ</b></span><span style="background:#0b2a7a;color:#fff;border-radius:10px;padding:2px">ราคาสุทธิ<br><b style="font-size:13px">฿{{ net }}</b></span></div>
+    <div style="display:flex;gap:8px"><button class="btn bs">บันทึกร่าง</button><button class="{{ sendCls }}" style="flex:1" onClick="{{ openConfirm }}">ส่งให้ลูกค้ายืนยัน</button></div>
+    <template data-sc="if" value="{{ isSent }}" hint-placeholder-val="{{ false }}"><button class="btn bs" style="border-style:dashed" onClick="{{ payDemo }}">จำลอง: ลูกค้าชำระเงินแล้ว</button></template>
+    <template data-sc="if" value="{{ isPaid }}" hint-placeholder-val="{{ false }}"><button class="btn bg" onClick="{{ markDone }}">จัดยาเสร็จแล้ว</button></template>
+    <span style="font-size:11px;color:{{ hintFg }};text-align:center">{{ hint }}</span>
+   </div>
+   </template>
+
+   <template data-sc="if" value="{{ isHistTab }}" hint-placeholder-val="{{ false }}">
+   <div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;font-size:13px"><b>ประวัติการรับยาของคนไข้ <span class="badge" style="background:#f1f4f9;color:#111827;height:20px">11</span></b><span style="color:#1d5fd6">⇅ ล่าสุดก่อน</span></div>
+    <template data-sc="for" list="{{ hist }}" as="h" hint-placeholder-count="3"><div style="border:1px solid #e3e8f0;border-radius:12px;overflow:hidden"><div style="padding:10px 12px;border-bottom:1px solid #e3e8f0"><b style="font-size:13px">{{ h.d }}</b> <span class="badge" style="height:18px;font-size:10px;background:#f1f4f9;color:#5b6577">ครั้งก่อน</span><br><span style="font-size:11px;color:#5b6577">จุฑามาศ นิ่มคำ · {{ h.store }}</span></div><div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:13px">Paracetamol 500 mg</b><br><span style="font-size:11px;color:#5b6577">1 แผง · รับประทาน</span></span><button class="ic" aria-label="ใส่รายการนี้ลงใบสั่ง" onClick="{{ h.copy }}" style="border-radius:999px">+</button></div><div style="padding:0 12px 10px;display:flex;gap:6px"><button class="btn bs" style="min-height:30px;font-size:11px" onClick="{{ h.copy }}">ใส่ทั้งใบลงใบสั่ง</button><button class="btn bs" style="min-height:30px;font-size:11px">ใบสรุป</button><a class="btn bs" style="min-height:30px;font-size:11px" href="R07-DispenseHistory.dc.html">ดูรายละเอียด ›</a></div></div></template>
+   </div>
+   <div style="border-top:1px solid #e3e8f0;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px"><span>ใบที่กำลังทำ {{ itemCount }} รายการ <b>฿{{ net }}</b></span><button class="btn bp" style="min-height:34px" onClick="{{ toRx }}">กลับไปใบสั่งยา →</button></div>
+   </template>
+  </template>
+ </section>
+
+ <template data-sc="if" value="{{ inCall }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;left:270px;bottom:20px;width:300px;background:#111827;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.4);color:#fff;z-index:15;overflow:hidden"><div style="display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12px"><b style="flex:1">▶ จุฑามาศ นิ่มคำ · {{ callClock }}</b><button class="x" style="width:28px;height:28px;background:#374151;color:#fff" aria-label="ขยาย">⤢</button><button class="x" style="width:28px;height:28px;background:#e11d48;color:#fff" aria-label="วางสาย" onClick="{{ hangup }}">✕</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px"><div style="height:90px;border-radius:10px;background:#1f2937;display:flex;align-items:center;justify-content:center;position:relative"><span style="width:40px;height:40px;border-radius:999px;background:#be123c;display:flex;align-items:center;justify-content:center;font-weight:700">จ</span><span style="position:absolute;left:6px;bottom:4px;font-size:10px">แพทย์ (You)</span></div><div style="height:90px;border-radius:10px;background:#1f2937;display:flex;align-items:center;justify-content:center;position:relative"><span style="width:40px;height:40px;border-radius:999px;background:#ea580c;display:flex;align-items:center;justify-content:center;font-weight:700">ผ</span><span style="position:absolute;left:6px;bottom:4px;font-size:10px">ผู้ป่วย</span></div></div></div></template>
+
+ <template data-sc="if" value="{{ dlgAccept }}" hint-placeholder-val="{{ false }}"><div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="รับคิวปรึกษา" style="max-width:460px">
+   <b style="font-size:16px">รับคิวปรึกษา</b>
+   <div style="border:1px solid #e3e8f0;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><span><b>จุฑามาศ นิ่มคำ</b><br><span style="font-size:11px;color:#c2410c">⧗ รอมาแล้ว 1 นาที</span> <span style="font-size:11px;color:#5b6577">· ระบบจัดคิวให้</span></span></div>
+   <div style="background:#f5f9ff;border-radius:12px;padding:12px;font-size:12px"><b style="color:#1d5fd6">● อาการที่แจ้ง</b><br><span style="color:#5b6577">เจ็บคอกับไอ 2 วัน ไม่มีไข้</span><br><span style="color:#5b6577">หญิง · 30 ปี · 70 กก. · 158 ซม.</span></div>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px"><div style="border:1px solid #e3e8f0;border-radius:10px;padding:8px"><span style="color:#5b6577">แพ้ยา</span><br><b>ไม่มี</b></div><div style="border:1px solid #e3e8f0;border-radius:10px;padding:8px"><span style="color:#5b6577">โรคประจำตัว</span><br><b>ไม่มี</b></div><div style="border:1px solid #e3e8f0;border-radius:10px;padding:8px"><span style="color:#5b6577">ยาที่ใช้อยู่</span><br><b>วิตามิน Biotin+Zinc</b></div></div>
+   <span style="font-size:11px;color:#5b6577">เคยรับบริการ 1 ครั้ง · ล่าสุด 72 วันก่อน ที่ สุขใจฟาร์มาซี สาขารัชดา<br>เคยสูบบุหรี่ (ปัจจุบันเลิกแล้ว) · ดื่มแอลกอฮอล์เป็นครั้งคราว</span>
+   <span style="font-size:12px">เมื่อรับคิว ห้องแชทจะเปิดและลูกค้าจะเริ่มคุยกับคุณได้ทันที</span>
+   <template data-sc="if" value="{{ rejecting }}" hint-placeholder-val="{{ false }}"><label class="f"><span class="lb">หมายเหตุถึงลูกค้า *</span><textarea class="in" rows="2">ขณะนี้เภสัชกรติดให้บริการหน้าร้าน แนะนำให้ปรึกษาร้านอื่นก่อนค่ะ</textarea></label></template>
+   <div style="display:flex;gap:8px;align-items:center"><button class="btn" style="background:none;color:#111827" onClick="{{ toReject }}">⊘ {{ rejLabel }}</button><span style="flex:1"></span><button class="btn bs" onClick="{{ closeDlg }}">ยกเลิก</button><button class="btn bp" onClick="{{ accept }}">✓ รับคิว</button></div>
+ </div></div></template>
+
+ <template data-sc="if" value="{{ dlgCall }}" hint-placeholder-val="{{ false }}"><div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="โทรวิดีโอ" style="max-width:320px;align-items:center;text-align:center">
+   <span style="width:72px;height:72px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><span class="badge" style="background:#eaf1ff;color:#1b44a8">▶ วิดีโอคอล</span>
+   <b style="font-size:17px">โทรหา จุฑามาศ นิ่มคำ</b><span style="font-size:12px;color:#5b6577">อีกฝ่ายจะได้รับสายเรียกเข้าทันทีที่กดโทร</span>
+   <div style="display:flex;gap:8px;width:100%"><button class="btn bs" style="flex:1" onClick="{{ closeDlg }}">ยกเลิก</button><button class="btn bb" style="flex:1" onClick="{{ startCall }}">▶ โทรเลย</button></div>
+ </div></div></template>
+
+ <template data-sc="if" value="{{ dlgRinging }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;right:420px;top:70px;width:220px;border-radius:20px;background:linear-gradient(180deg,#1b44a8,#1d5fd6);color:#fff;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:20;box-shadow:0 12px 32px rgba(15,23,42,.35)"><span class="badge" style="background:rgba(255,255,255,.2);color:#fff">▶ กำลังวิดีโอคอล</span><span style="width:72px;height:72px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><b>จุฑามาศ นิ่มคำ</b><span style="font-size:12px;opacity:.85">กำลังรออีกฝ่ายรับสาย...</span><button aria-label="ยกเลิกการโทร" onClick="{{ hangup }}" style="width:52px;height:52px;border-radius:999px;border:0;background:#e11d48;color:#fff;cursor:pointer">✕</button><span style="font-size:11px">ยกเลิก</span><button onClick="{{ answered }}" style="background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:11px;cursor:pointer">จำลอง: ลูกค้ารับสาย</button></div></template>
+
+ <template data-sc="if" value="{{ dlgAdvice }}" hint-placeholder-val="{{ false }}"><div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="คำแนะนำถึงลูกค้า" style="max-width:460px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">คำแนะนำถึงลูกค้า</b><button class="x" aria-label="ปิด" onClick="{{ closeDlg }}">✕</button></div><span style="background:#eaf1ff;color:#1b44a8;border-radius:10px;padding:8px 12px;font-size:12px">◉ ข้อความนี้อยู่ในใบสั่งยาที่ลูกค้าได้รับ — เขียนถึงลูกค้าโดยตรง</span><textarea class="in" rows="4" placeholder="เช่น ดื่มน้ำมาก ๆ พักผ่อนให้เพียงพอ"></textarea><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" style="background:none;color:#111827" onClick="{{ closeDlg }}">ยกเลิก</button><button class="btn bp" onClick="{{ closeDlg }}">บันทึก</button></div></div></div></template>
+ <template data-sc="if" value="{{ dlgNote }}" hint-placeholder-val="{{ false }}"><div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="บันทึกภายใน" style="max-width:460px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">บันทึกภายใน</b><button class="x" aria-label="ปิด" onClick="{{ closeDlg }}">✕</button></div><span style="background:#f3e8ff;color:#7e22ce;border-radius:10px;padding:8px 12px;font-size:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg> ลูกค้าไม่เห็นข้อความนี้ — เห็นเฉพาะคนในร้าน</span><textarea class="in" rows="4" placeholder="เช่น ลูกค้าเคยแพ้ยากลุ่มเพนิซิลลิน"></textarea><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" style="background:none;color:#111827" onClick="{{ closeDlg }}">ยกเลิก</button><button class="btn bp" onClick="{{ closeDlg }}">บันทึก</button></div></div></div></template>
+ <template data-sc="if" value="{{ dlgConfirm }}" hint-placeholder-val="{{ false }}"><div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-label="ยืนยันการส่งรายการยา" style="max-width:340px;align-items:center;text-align:center"><span style="width:56px;height:56px;border-radius:999px;background:#eaf1ff;color:#1d5fd6;font-size:22px;display:flex;align-items:center;justify-content:center">➤</span><b style="font-size:16px">ยืนยันการส่งรายการยา</b><span style="font-size:12px;color:#5b6577">คุณต้องการส่งรายการยานี้ให้ลูกค้าใช่หรือไม่? แก้ไขภายหลังได้จนกว่าลูกค้าจะชำระเงิน</span><div style="display:flex;gap:8px;width:100%"><button class="btn bs" style="flex:1" onClick="{{ closeDlg }}">ยกเลิก</button><button class="btn bb" style="flex:1" onClick="{{ sendRx }}">ยืนยัน</button></div></div></div></template>
+ <template data-sc="if" value="{{ dlgPrint }}" hint-placeholder-val="{{ false }}"><div class="ov" style="flex-direction:column;gap:10px"><div style="width:100%;max-width:640px;display:flex;justify-content:space-between"><button class="btn" style="background:#374151;color:#fff;border-radius:999px" onClick="{{ closeDlg }}">✕ ปิด</button><button class="btn bp">พิมพ์ / บันทึก PDF</button></div><div class="dlg" role="dialog" aria-modal="true" aria-label="ใบสรุปรายการสั่งยา" style="max-width:640px;border-radius:4px;gap:8px">
+   <b style="font-size:20px">ร้านขายยาสุขใจฟาร์มาซี สาขาลาดพร้าว 71</b><span style="font-size:12px;color:#5b6577">123/45 ถ.ลาดพร้าว แขวงวังทองหลาง กรุงเทพฯ 10310 · โทร 02-000-0000 · เลขที่ใบอนุญาต กท 1/2569</span><span style="height:2px;background:#111827"></span>
+   <div style="display:grid;grid-template-columns:140px 1fr;gap:4px;font-size:13px"><span>ผู้รับบริการ</span><b>จุฑามาศ นิ่มคำ</b><span>ประวัติการแพ้ยา</span><b>ไม่มี</b><span>หมายเลขคำสั่งซื้อ</span><span class="code" style="color:#111827">22972a32-a0f9-4ad5-bb24-6f8bbdb7b730</span><span>วันที่สั่งซื้อ</span><b>01/12/2026 เวลา 23:06 น.</b></div>
+   <table style="width:100%;border-collapse:collapse;margin-top:6px"><thead><tr><th>#</th><th>รายการยา</th><th>จำนวน</th><th>หน่วย</th><th style="text-align:right">ราคา/หน่วย</th><th style="text-align:right">รวม</th></tr></thead><tbody><template data-sc="for" list="{{ items }}" as="it" hint-placeholder-count="1"><tr><td>{{ it.n }}</td><td><b>{{ it.name }}</b></td><td>{{ it.q }}</td><td>{{ it.unit }}</td><td style="text-align:right">{{ it.net }}</td><td style="text-align:right"><b>{{ it.net }}</b></td></tr></template></tbody></table>
+   <div style="display:flex;justify-content:space-between;font-size:13px"><span>ค่ายา ({{ itemCount }} รายการ)</span><b>฿{{ net }}</b></div><div style="display:flex;justify-content:space-between;font-size:18px"><b>ยอดรวมทั้งสิ้น</b><b>฿{{ net }}</b></div><span style="font-size:11px;color:#5b6577">ยอดนี้ยังไม่รวมค่าจัดส่ง — คิดเมื่อลูกค้าเลือกวิธีรับยา</span>
+   <div style="display:grid;grid-template-columns:160px 1fr;gap:4px;font-size:13px;margin-top:30px"><span>เภสัชกรผู้จ่ายยา</span><b>จุฑามาศ นิ่มคำ</b><span>เลขที่ใบประกอบวิชาชีพ</span><b>—</b></div>
+ </div></div></template>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+statusVals(){ const s = this.state.status || 'ready'; return { statusOpen: !!this.state.sOpen, statusLabel: { ready: 'ออนไลน์', brk: 'พักเบรก', closed: 'ปิดร้านชั่วคราว' }[s], toggleStatus: () => this.setState({ sOpen: !this.state.sOpen }), setReady: () => this.setState({ status: 'ready', sOpen: false }), setBreak: () => this.setState({ status: 'brk', sOpen: false }), setClosed: () => this.setState({ status: 'closed', sOpen: false }) }; }
+
+constructor(p){ super(p); this.state = { ph: 'empty', dlg: null, rej: false, health: false, tab: 'rx', search: false, pick: null, items: [], call: 'none', csec: 0, qsec: 275 }; }
+componentDidMount(){ this.t = setInterval(() => { const s = this.state; const u = {}; if (s.call === 'in') u.csec = s.csec + 1; if (s.ph === 'empty' && s.qsec > 0) u.qsec = s.qsec - 1; if (Object.keys(u).length) this.setState(u); }, 1000); }
+componentWillUnmount(){ clearInterval(this.t); }
+renderVals() {
+const st = this.state, ph = st.ph, hasChat = ph !== 'empty';
+const D = [
+  { name: 'Paracetamol 500 mg', code: '1100015', meta: 'รหัส 1100015 · แผง 10 เม็ด', price: 15, stock: '485 แผง', use: 'รับประทานครั้งละ 1 เม็ด เมื่อมีไข้หรือปวด ทุก 4–6 ชม.', unit: 'แผง' },
+  { name: 'ยาอมบรรเทาอาการเจ็บคอ', code: '1102243', meta: 'รหัส 1102243 · กล่อง 16 เม็ด', price: 45, stock: '3 กล่อง', use: 'อมครั้งละ 1 เม็ด ทุก 3–4 ชม.', unit: 'กล่อง' },
+  { name: 'Ambroxol 30 mg', code: '1700002', meta: 'รหัส 1700002 · แผง 10 เม็ด', price: 30, stock: '8 แผง', use: 'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหาร', unit: 'แผง' },
+  { name: 'ผงเกลือแร่ ORS', code: '2900358', meta: 'รหัส 2900358 · ซอง', price: 5, stock: '150 ซอง', use: 'ละลายน้ำต้มสุก 1 ซองต่อน้ำ 250 มล.', unit: 'ซอง' }
+];
+const items = st.items.map((i, k) => { const d = D[i]; return { n: k + 1, name: d.name, code: d.code, q: 1, qty: '1 ' + d.unit, unit: d.unit, full: d.price.toFixed(2), net: d.price.toFixed(2), use: d.use }; });
+const full = st.items.reduce((a, i) => a + D[i].price, 0);
+const disc = 0, net = full - disc;
+const sentish = ['sent','paid','done','ended'].includes(ph);
+const SM = { empty: ['',''], chat: ['กำลังปรึกษา','#eaf1ff','#1b44a8'], sent: ['รอชำระเงิน','#fff4e8','#c2410c'], paid: ['จ่ายแล้ว รอจัดยา','#fff4e8','#c2410c'], done: ['กำลังจัดส่ง','#eaf1ff','#1b44a8'], ended: ['ปรึกษาเสร็จสิ้น','#e9f9ef','#15803d'] }[ph];
+const close = () => this.setState({ dlg: null, rej: false });
+const q = ph === 'empty';
+return Object.assign(this.statusVals(), {
+  qCount: q ? 1 : 0, qTimer: q ? ' | ' + Math.floor(st.qsec / 60) + ':' + String(st.qsec % 60).padStart(2, '0') : '', qClock: Math.floor(st.qsec / 60) + ':' + String(st.qsec % 60).padStart(2, '0'),
+  qBg: q ? '#fff4e8' : '#f1f4f9', qFg: q ? '#c2410c' : '#111827', qBd: q ? '#fed7aa' : '#e3e8f0', qPct: Math.round(st.qsec / 3) + '%',
+  qOpen: !!st.qOpen, toggleQ: () => this.setState({ qOpen: !st.qOpen }), hasQ: q, noQ: !q,
+  openAccept: () => this.setState({ dlg: 'accept', qOpen: false }),
+  hasChat, noChat: !hasChat, activeCount: hasChat ? 1 : 0, lastMsg: st.call === 'in' ? 'วิดีโอคอลอยู่...' : 'เจ็บคอกับไอ 2 วัน ไม่มีไข้ค่ะ',
+  stText: SM[0], stBg: SM[1], stFg: SM[2],
+  showHealth: st.health, toggleHealth: () => this.setState({ health: !st.health }), hArrow: st.health ? '︿' : '﹀',
+  showRx: hasChat && ph !== 'ended', isEnded: ph === 'ended', notEnded: ph !== 'ended', isSentOrAfter: sentish, isPaid: ph === 'paid', isSent: ph === 'sent',
+  rxTabs: [['rx','ใบสั่งยา', st.items.length || ''],['hist','ประวัติ',11]].map(([id, label, n]) => ({ label, n, on: st.tab === id, cls: st.tab === id ? 'chip chipOn' : 'chip', pick: () => this.setState({ tab: id }) })),
+  isRxTab: st.tab === 'rx', isHistTab: st.tab === 'hist', toRx: () => this.setState({ tab: 'rx' }), toHistory: () => this.setState({ tab: 'hist' }),
+  hist: [['08/10/2026','สุขใจฟาร์มาซี สาขารัชดา'],['25/09/2026','สุขใจฟาร์มาซี สาขารัชดา'],['25/09/2026','สุขใจฟาร์มาซี สาขาลาดพร้าว 71']].map(([d, store]) => ({ d, store, copy: () => this.setState({ items: [...st.items, 0], tab: 'rx' }) })),
+  searchOpen: st.search, toggleSearch: () => this.setState({ search: !st.search }), searchBd: st.search ? '#1d5fd6' : '#c9d2e0',
+  results: D.map((d, i) => ({ name: d.name, meta: d.meta, price: d.price.toFixed(2), stock: d.stock, stockFg: parseInt(d.stock) <= 10 ? '#c2410c' : '#15803d', pick: () => this.setState({ pick: i, search: false }) })),
+  hasPick: st.pick !== null, pickName: st.pick !== null ? D[st.pick].name : '', pickMeta: st.pick !== null ? D[st.pick].meta : '', pickStock: st.pick !== null ? D[st.pick].stock : '', pickPrice: st.pick !== null ? D[st.pick].price.toFixed(2) : '', pickUse: st.pick !== null ? D[st.pick].use : '',
+  cancelPick: () => this.setState({ pick: null }), addPick: () => this.setState({ items: [...st.items, st.pick], pick: null }),
+  copyLast: () => this.setState({ items: st.items.length ? st.items : [0], tab: 'rx' }),
+  emptyRx: !st.items.length, items, itemCount: st.items.length, full: full.toFixed(2), disc: disc.toFixed(2), net: net.toFixed(2),
+  sendCls: st.items.length && ph === 'chat' ? 'btn bb' : 'btn bdis',
+  hint: !st.items.length ? 'เพิ่มยาอย่างน้อย 1 รายการเพื่อส่ง' : ph === 'chat' ? 'ตรวจทานรายการ แล้วกดส่งให้ลูกค้ายืนยัน' : ph === 'sent' ? 'ส่งแล้ว · รอลูกค้าชำระเงิน' : ph === 'paid' ? 'ลูกค้าชำระเงินแล้ว · จัดเตรียมยา' : 'จัดยาเสร็จแล้ว · แจ้งไรเดอร์เข้ารับ',
+  hintFg: ph === 'chat' && st.items.length ? '#c2410c' : '#5b6577',
+  openConfirm: () => { if (st.items.length && ph === 'chat') this.setState({ dlg: 'confirm' }); },
+  sendRx: () => this.setState({ ph: 'sent', dlg: null }), editRx: () => this.setState({ ph: 'chat' }), delRx: () => this.setState({ ph: 'chat', items: [] }),
+  markDone: () => this.setState({ ph: 'done' }), endChat: () => this.setState({ ph: 'ended', call: 'none' }), reopen: () => this.setState({ ph: 'chat' }),
+  openPrint: () => this.setState({ dlg: 'print' }), openAdvice: () => this.setState({ dlg: 'advice' }), openNote: () => this.setState({ dlg: 'note' }),
+  dlgAccept: st.dlg === 'accept', dlgCall: st.dlg === 'call', dlgAdvice: st.dlg === 'advice', dlgNote: st.dlg === 'note', dlgConfirm: st.dlg === 'confirm', dlgPrint: st.dlg === 'print',
+  rejecting: st.rej, rejLabel: st.rej ? 'ปฏิเสธและส่งหมายเหตุ' : 'ไม่สะดวกรับ',
+  toReject: () => { if (st.rej) this.setState({ dlg: null, rej: false }); else this.setState({ rej: true }); },
+  accept: () => this.setState({ ph: 'chat', dlg: null }), closeDlg: close,
+  openCall: () => this.setState({ dlg: 'call' }), startCall: () => this.setState({ dlg: null, call: 'ring' }),
+  dlgRinging: st.call === 'ring', answered: () => this.setState({ call: 'in', csec: 0 }), hangup: () => this.setState({ call: st.call === 'in' ? 'ended' : 'none' }),
+  inCall: st.call === 'in', callClock: String(Math.floor(st.csec / 60)).padStart(2, '0') + ':' + String(st.csec % 60).padStart(2, '0'),
+  callMade: st.call === 'in' || st.call === 'ended', callNote: st.call === 'in' ? 'กำลังคุยสาย...' : 'วิดีโอคอล 02:19',
+  payDemo: () => this.setState({ ph: 'paid' })
+});
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — แชทปรึกษาเภสัชกร (กรอกข้อมูล)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}a:hover{color:#0b2a7a}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #c9d2e0;background:#fff;color:#111827;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.in{min-height:42px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;color:#111827;background:#fff;width:100%}
+.lb{font-size:12px;font-weight:600;color:#111827}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.bp{background:#1d5fd6;color:#fff}.bp:hover{background:#0b2a7a;color:#fff}
+.bs{background:#fff;color:#111827;border:1px solid #c9d2e0}
+.addr{display:flex;gap:10px;padding:12px;border-radius:14px;border:1px solid #e3e8f0;background:#fff;text-align:left;font:inherit;color:#111827;width:100%;cursor:pointer}
+.addrOn{border:2px solid #1d5fd6;background:#f5f9ff;padding:11px}
+.tg{flex:1;min-height:40px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:none;color:#5b6577}
+.tgOn{background:#0b2a7a;color:#fff}
+.chip{height:32px;padding:0 14px;border-radius:999px;border:1px solid #c9d2e0;background:#fff;font:inherit;font-size:12px;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff;flex:0 0 auto">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+    <button class="hb" aria-label="การแจ้งเตือน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"></path></svg></button>
+  </header>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff;border-bottom:1px solid #e3e8f0">
+    <button class="pill" onClick="{{ back }}">← {{ backLabel }}</button>
+    <a class="pill" href="P10-ChatList.dc.html" style="border:0;background:#f1f4f9">ออก</a>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px">
+    <section class="card" style="flex-direction:row;align-items:center;gap:12px;padding:12px 14px">
+      <span style="flex:0 0 40px;height:40px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">Rx</span>
+      <span style="display:flex;flex-direction:column"><span style="font-size:11px;color:#1d5fd6;font-weight:700">ปรึกษาเภสัชกรออนไลน์</span><b style="font-size:14px;line-height:20px">ระบบจะจับคู่ร้านยาที่ใกล้และพร้อมให้บริการ</b><span style="font-size:11px;color:#5b6577">เภสัชกรจะเห็นข้อมูลด้านล่างก่อนเริ่มคุย</span></span>
+    </section>
+    <div style="display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:10px 14px;border:1px solid #e3e8f0">
+      <span style="width:26px;height:26px;border-radius:999px;background:{{ s1Bg }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ s1Mark }}</span>
+      <span style="display:flex;flex-direction:column;font-size:11px;line-height:15px"><span style="color:#5b6577">ขั้นตอนที่ 1</span><b>ข้อมูลติดต่อ</b></span>
+      <span style="flex:1;height:2px;background:{{ barBg }}"></span>
+      <span style="width:26px;height:26px;border-radius:999px;background:{{ s2Bg }};color:{{ s2Fg }};font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">2</span>
+      <span style="display:flex;flex-direction:column;font-size:11px;line-height:15px"><span style="color:#5b6577">ขั้นตอนที่ 2</span><b>ข้อมูลสุขภาพ</b></span>
+    </div>
+
+    <template data-sc="if" value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <b style="font-size:14px;padding:0 4px">ที่อยู่ที่บันทึกไว้</b>
+      <template data-sc="for" list="{{ addrs }}" as="a" hint-placeholder-count="1">
+        <button class="{{ a.cls }}" aria-pressed="{{ a.on }}" onClick="{{ a.pick }}">
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px"><b style="font-size:14px">{{ a.tag }}</b><template data-sc="if" value="{{ a.main }}" hint-placeholder-val="{{ true }}"><span style="height:20px;display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:#eaf1ff;color:#1b44a8;font-size:10px;font-weight:700">หลัก</span></template></span><span style="font-size:12px;color:#5b6577">{{ a.who }}</span><span style="font-size:12px;color:#8a97ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px">{{ a.text }}</span></span>
+          <span style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between"><span style="font-size:12px;color:#1d5fd6;font-weight:600">แก้ไข</span><template data-sc="if" value="{{ a.on }}" hint-placeholder-val="{{ true }}"><span style="width:20px;height:20px;border-radius:999px;background:#0b2a7a;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">✓</span></template></span>
+        </button>
+      </template>
+      <button onClick="{{ toNew }}" style="min-height:44px;border:1px dashed #c9d2e0;border-radius:14px;background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">กรอกที่อยู่ใหม่</button>
+      <section class="card" style="background:#eaf1ff;border-color:#eaf1ff;gap:8px"><b style="font-size:13px">ระบบจะหาร้านยาที่ใกล้ดีให้</b><span style="font-size:12px;color:#5b6577">{{ addrText }}</span><button style="min-height:40px;border-radius:999px;border:1px solid #0b2a7a;background:#fff;color:#0b2a7a;font:inherit;font-size:13px;font-weight:700;cursor:pointer">⌖ ใช้ตำแหน่งปัจจุบัน</button></section>
+      <section class="card" style="gap:6px">
+        <div style="text-align:center"><span style="font-size:11px;background:#eaf1ff;color:#1b44a8;border-radius:999px;padding:3px 10px;font-weight:700">ขั้นตอนที่ 1 จาก 2</span><h2 style="margin:8px 0 2px;font-size:16px">ข้อมูลติดต่อสำหรับเภสัชกร</h2><span style="font-size:12px;color:#5b6577">ใช้ติดต่อกลับ และเป็นที่อยู่จัดส่งหากมีการสั่งยา</span></div>
+        <div style="display:grid;grid-template-columns:60px 1fr;gap:6px 10px;font-size:13px;background:#f5f7fb;border-radius:12px;padding:12px"><span style="color:#5b6577">ผู้รับ</span><b>จุฑามาศ นิ่มคำ</b><span style="color:#5b6577">โทร</span><b>095-360-5926</b><span style="color:#5b6577">ที่อยู่</span><b>{{ addrText }}</b></div>
+        <button class="btn bp" onClick="{{ toHealth }}">→ ถัดไป</button>
+      </section>
+    </template>
+
+    <template data-sc="if" value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+      <section class="card">
+        <div style="text-align:center"><span style="font-size:11px;background:#eaf1ff;color:#1b44a8;border-radius:999px;padding:3px 10px;font-weight:700">ขั้นตอนที่ 1 จาก 2</span><h2 style="margin:8px 0 0;font-size:16px">ข้อมูลติดต่อสำหรับเภสัชกร</h2></div>
+        <label class="f"><span class="lb">คำนำหน้า *</span><select class="in"><option>นางสาว</option><option>นาย</option><option>นาง</option></select></label>
+        <div class="g2"><label class="f"><span class="lb">ชื่อผู้รับยา *</span><input class="in" value="จุฑามาศ"></label><label class="f"><span class="lb">นามสกุลผู้รับยา *</span><input class="in" value="นิ่มคำ"></label></div>
+        <label class="f"><span class="lb">เบอร์สำหรับติดต่อ *</span><input class="in" value="0953605926"></label>
+        <span class="lb">ค้นหาที่อยู่บนแผนที่</span>
+        <div role="img" aria-label="แผนที่สำหรับปักหมุด" style="height:130px;border-radius:12px;background:#e8eef6;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;top:55%;height:10px;background:#fff"></div><div style="position:absolute;top:0;bottom:0;left:35%;width:8px;background:#fff;transform:skewX(-20deg)"></div><svg width="28" height="34" viewBox="0 0 24 28" aria-hidden="true" style="position:absolute;left:calc(50% - 14px);top:30px"><path d="M12 27s-9-8-9-15a9 9 0 0118 0c0 7-9 15-9 15z" fill="#0b2a7a"></path><circle cx="12" cy="12" r="3.5" fill="#fff"></circle></svg><span style="position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#111827;color:#fff;font-size:11px;border-radius:999px;padding:4px 10px">กดเพื่อเลือกตำแหน่ง</span></div>
+        <b style="font-size:13px">รายละเอียดจุดส่ง</b>
+        <div class="g2"><label class="f"><span class="lb">บ้านเลขที่ *</span><input class="in" value="27/60"></label><label class="f"><span class="lb">หมู่</span><input class="in" placeholder="เช่น 5"></label></div>
+        <label class="f"><span class="lb">ชื่ออาคาร / หมู่บ้าน</span><input class="in" value="รีเจ้นท์โฮม ติวานนท์"></label>
+        <div class="g2"><label class="f"><span class="lb">ซอย</span><input class="in" value="ซอยติวานนท์ 4"></label><label class="f"><span class="lb">ถนน</span><input class="in" value="ติวานนท์"></label></div>
+        <label class="f"><span class="lb">รายละเอียดเพิ่มเติม</span><input class="in" placeholder="ชั้น ห้อง หรือจุดสังเกต"></label>
+        <div class="g2"><label class="f"><span class="lb">จังหวัด</span><select class="in"><option>นนทบุรี</option></select></label><label class="f"><span class="lb">เขต/อำเภอ</span><select class="in"><option>เมืองนนทบุรี</option></select></label><label class="f"><span class="lb">แขวง/ตำบล</span><select class="in"><option>ตลาดขวัญ</option></select></label><label class="f"><span class="lb">รหัสไปรษณีย์</span><input class="in" value="11000" disabled></label></div>
+        <label class="f"><span class="lb">หมายเหตุถึงคนขับ</span><input class="in" placeholder="ระบุหมายเหตุ"></label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;justify-content:flex-end"><input type="checkbox" checked style="width:18px;height:18px;margin:0">อัปเดตที่อยู่ที่บันทึกไว้ด้วย</label>
+        <label class="f"><span class="lb">ป้ายชื่อที่อยู่ (เช่น บ้าน, ออฟฟิศ, คอนโด)</span><input class="in" value="OAI ชั้น 2"></label>
+        <div style="display:flex;gap:6px"><button class="chip">บ้าน</button><button class="chip">ที่ทำงาน</button><button class="chip">คอนโด</button></div>
+        <button class="btn bp" onClick="{{ toHealth }}">→ ถัดไป</button>
+      </section>
+    </template>
+
+    <template data-sc="if" value="{{ isHealth }}" hint-placeholder-val="{{ false }}">
+      <section class="card" style="gap:4px"><span style="font-size:13px"><b>จุฑามาศ นิ่มคำ</b></span><span style="font-size:13px">โทร 095-360-5926</span><button onClick="{{ toList }}" style="align-self:flex-start;background:none;border:0;color:#1d5fd6;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0">แก้ไขข้อมูลติดต่อ</button></section>
+      <section class="card">
+        <div style="text-align:center"><span style="font-size:11px;background:#eaf1ff;color:#1b44a8;border-radius:999px;padding:3px 10px;font-weight:700">ขั้นตอนที่ 2 จาก 2</span><h2 style="margin:8px 0 2px;font-size:16px">ข้อมูลสุขภาพและประวัติคนไข้</h2><span style="font-size:12px;color:#5b6577">ช่วยให้เภสัชกรประเมินอาการและจ่ายยาได้อย่างถูกต้อง ปลอดภัย</span></div>
+        <label class="f"><span class="lb">อาการเบื้องต้นที่ต้องการปรึกษา</span><textarea class="in" rows="3" placeholder="เช่น มีไข้สูง ไอ เจ็บคอ ปวดศีรษะ ปวดท้อง มีผื่นคัน..."></textarea></label>
+        <label class="f"><span class="lb">เพศ</span><select class="in"><option>หญิง</option><option>ชาย</option></select></label>
+        <label class="f"><span class="lb">อายุ (ปี)</span><input class="in" value="30"></label>
+        <div class="g2"><label class="f"><span class="lb">น้ำหนัก (กก.)</span><input class="in" value="70.0"></label><label class="f"><span class="lb">ส่วนสูง (ซม.)</span><input class="in" value="158.0"></label></div>
+        <div class="f"><span class="lb">ประวัติการแพ้ยา <b style="color:#be123c">*</b> <span style="font-weight:400;color:#5b6577">สำคัญต่อการเลือกยาให้คุณ</span></span><div style="display:flex;gap:4px;background:#f1f4f9;border-radius:12px;padding:4px"><template data-sc="for" list="{{ allergy }}" as="o" hint-placeholder-count="2"><button class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></template></div>
+          <template data-sc="if" value="{{ hasAllergy }}" hint-placeholder-val="{{ false }}"><input class="in" placeholder="ระบุชื่อยาที่แพ้และอาการ"></template></div>
+        <div class="f"><span class="lb">โรคประจำตัว <b style="color:#be123c">*</b> <span style="font-weight:400;color:#5b6577">เช่น ความดัน เบาหวาน โรคไต โรคหัวใจ</span></span><div style="display:flex;gap:4px;background:#f1f4f9;border-radius:12px;padding:4px"><template data-sc="for" list="{{ disease }}" as="o" hint-placeholder-count="2"><button class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></template></div>
+          <template data-sc="if" value="{{ hasDisease }}" hint-placeholder-val="{{ false }}"><input class="in" placeholder="ระบุโรคประจำตัว"></template></div>
+        <label class="f"><span class="lb">ยา/อาหารเสริม/ยาสมุนไพรที่ใช้อยู่ปัจจุบัน</span><input class="in" value="วิตามิน Biotin+Zinc"></label>
+        <label class="f"><span class="lb">พฤติกรรมการสูบบุหรี่</span><select class="in"><option>ไม่สูบบุหรี่</option><option selected>เคยสูบบุหรี่ (ปัจจุบันเลิกแล้ว)</option><option>สูบบุหรี่</option></select></label>
+        <label class="f"><span class="lb">พฤติกรรมการดื่มแอลกอฮอล์</span><select class="in"><option>ไม่ดื่ม</option><option selected>ดื่มแอลกอฮอล์เป็นครั้งคราว</option><option>ดื่มเป็นประจำ</option></select></label>
+        <a class="btn bp" href="P05-WaitingQueue.dc.html">เริ่มปรึกษาเภสัชกร</a>
+        <button class="btn bs" onClick="{{ toList }}">← ย้อนกลับ</button>
+      </section>
+    </template>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { v: 'list', addr: 0, al: false, dz: false }; }
+renderVals() {
+const st = this.state, v = st.v;
+const A = [{ tag: 'OAI ชั้น 2', main: true, who: 'จุฑามาศ นิ่มคำ | 0953605926', text: '27/60 รีเจ้นท์โฮม ติวานนท์ ซอยติวานนท์ 4 ตลาดขวัญ เมืองนนทบุรี นนทบุรี 11000' }];
+const tg = (key, val) => [[false, 'ไม่มี'], [true, 'มี']].map(([b, l]) => ({ label: (b ? 'มี' : 'ไม่มี') + (key === 'al' ? 'ประวัติแพ้ยา' : 'โรคประจำตัว'), on: val === b, cls: val === b ? 'tg tgOn' : 'tg', pick: () => this.setState({ [key]: b }) }));
+return {
+  isList: v === 'list', isNew: v === 'new', isHealth: v === 'health',
+  backLabel: v === 'health' ? 'ย้อนกลับ' : 'แชทปรึกษาเภสัชกร',
+  back: () => this.setState({ v: v === 'list' ? 'list' : 'list' }),
+  s1Bg: v === 'health' ? '#15803d' : '#0b2a7a', s1Mark: v === 'health' ? '✓' : '1', barBg: v === 'health' ? '#1d5fd6' : '#e3e8f0',
+  s2Bg: v === 'health' ? '#0b2a7a' : '#f1f4f9', s2Fg: v === 'health' ? '#fff' : '#5b6577',
+  addrs: A.map((a, i) => ({ ...a, on: st.addr === i, cls: st.addr === i ? 'addr addrOn' : 'addr', pick: () => this.setState({ addr: i }) })),
+  addrText: A[0].text,
+  toNew: () => this.setState({ v: 'new' }), toList: () => this.setState({ v: 'list' }), toHealth: () => this.setState({ v: 'health' }),
+  allergy: tg('al', st.al), disease: tg('dz', st.dz), hasAllergy: st.al, hasDisease: st.dz
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WellNext — สรุปคำสั่งซื้อและชำระเงิน</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d5fd6}
+.hb{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid #e3e8f0;background:#fff;text-align:left;font:inherit;color:#111827;width:100%;cursor:pointer}
+.optOn{border:2px solid #1d5fd6;background:#f5f9ff;padding:13px}
+.card{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.h{margin:4px 0 0;font-size:16px}
+.ln{display:flex;justify-content:space-between;font-size:13px;color:#5b6577}
+.in{height:42px;box-sizing:border-box;border:1px solid #c9d2e0;border-radius:10px;padding:0 12px;font:inherit;font-size:13px;width:100%;background:#fff}
+.inErr{border-color:#e11d48}
+.lb{font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;width:100%;box-sizing:border-box}
+.bp{background:#1d5fd6;color:#fff}.bp:hover{background:#0b2a7a;color:#fff}
+.bdis{background:#c9d2e0;color:#fff;cursor:not-allowed}
+.bs{background:#fff;color:#111827;border:1px solid #c9d2e0}
+.err{background:#fff0f2;border:1px solid #fecdd3;border-radius:12px;padding:10px 12px;font-size:12px;line-height:18px;color:#be123c;display:flex;flex-direction:column;gap:6px}
+.radio{width:20px;height:20px;border-radius:999px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#f5f7fb;font-family:'IBM Plex Sans Thai Looped','Noto Sans Thai',system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0b2a7a;height:56px;display:flex;align-items:center;gap:2px;padding:0 6px;color:#fff">
+    <a class="hb" href="P02-NearbyStores.dc.html" aria-label="เมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+    <span style="font-weight:700;font-size:17px">WellNext</span><span style="flex:1"></span>
+  </header>
+  <div style="padding:10px 12px;background:#fff;border-bottom:1px solid #e3e8f0"><a href="P06-ConsultChat.dc.html" style="display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1px solid #c9d2e0;border-radius:999px;color:#111827;text-decoration:none;font-size:13px;font-weight:600">← กลับไปแชทปรึกษาเภสัชกร</a></div>
+
+  <template data-sc="if" value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px">
+      <h2 class="h">วิธีรับสินค้า</h2>
+      <template data-sc="for" list="{{ methods }}" as="m" hint-placeholder-count="2">
+        <button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">
+          <span style="width:44px;height:44px;border-radius:12px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">{{ m.ic }}</span>
+          <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">{{ m.label }}</b><span style="font-size:12px;color:#5b6577">{{ m.desc }}</span></span>
+          <span class="radio" style="border:2px solid {{ m.ring }}"><span style="width:10px;height:10px;border-radius:999px;background:{{ m.fill }}"></span></span>
+        </button>
+      </template>
+
+      <template data-sc="if" value="{{ isDelivery }}" hint-placeholder-val="{{ true }}">
+        <h2 class="h">ที่อยู่จัดส่ง</h2>
+        <section class="card">
+          <div style="display:flex;gap:10px"><span style="color:#e11d48;font-weight:700">●</span><span style="display:flex;flex-direction:column;font-size:12px;color:#5b6577;line-height:18px"><b style="font-size:13px;color:#111827">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</b>123/45 ถ.ลาดพร้าว แขวงวังทองหลาง กรุงเทพฯ<br>เภสัชกรผู้ดูแล: ภก.ณัฐพล ศรีสวัสดิ์</span></div>
+          <div style="display:flex;gap:10px"><span style="color:#15803d;font-weight:700">●</span><span style="display:flex;flex-direction:column;font-size:12px;color:#5b6577;line-height:18px"><b style="font-size:13px;color:#111827">จุฑามาศ นิ่มคำ | 0953605926</b>27/60 รีเจ้นท์โฮม ติวานนท์ ซอยติวานนท์ 4 ตลาดขวัญ เมืองนนทบุรี นนทบุรี 11000</span></div>
+        </section>
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">ข้อมูล Health Rider</b><span style="height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;background:{{ riderBg }};color:{{ riderFg }}">{{ riderText }}</span></div>
+          <template data-sc="if" value="{{ riderErr }}" hint-placeholder-val="{{ true }}"><div class="err">ไม่พบเรทค่าจัดส่งสำหรับช่วงเวลา 14:07 น.</div></template>
+          <template data-sc="if" value="{{ riderOk }}" hint-placeholder-val="{{ false }}"><div class="ln"><span>ระยะทางโดยประมาณ</span><b style="color:#111827">8.4 กม.</b></div></template>
+        </section>
+      </template>
+
+      <template data-sc="if" value="{{ isPickup }}" hint-placeholder-val="{{ false }}">
+        <section class="card">
+          <b style="font-size:14px">กำหนดเวลาและหมายเหตุการรับยาที่ร้าน</b>
+          <div style="background:#f5f7fb;border-radius:12px;padding:10px 12px;font-size:12px;color:#5b6577"><b style="font-size:13px;color:#111827">สุขใจฟาร์มาซี สาขาลาดพร้าว 71</b><br>123/45 ถ.ลาดพร้าว แขวงวังทองหลาง กรุงเทพฯ 10310</div>
+          <label style="display:flex;flex-direction:column;gap:5px"><span class="lb">วันที่สะดวกเข้ารับ <span style="font-weight:400;color:#5b6577">(นัดล่วงหน้าได้ไม่เกิน 7 วัน)</span></span><input class="{{ pkCls }}" type="date" value="{{ pkDate }}"></label>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label style="display:flex;flex-direction:column;gap:5px"><span class="lb">ตั้งแต่เวลา</span><input class="{{ pkCls }}" type="time" value="{{ pkFrom }}"></label><label style="display:flex;flex-direction:column;gap:5px"><span class="lb">ถึงเวลา</span><input class="{{ pkCls }}" type="time" value="{{ pkTo }}"></label></div>
+          <template data-sc="if" value="{{ pkMissing }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#be123c">กรุณาเลือกวันที่เข้ารับ — ระบบต้องยืนยันว่าวันที่นัดรับอยู่ในเวลาเปิดร้านก่อนชำระเงิน</span></template>
+          <label style="display:flex;flex-direction:column;gap:5px"><span class="lb">หมายเหตุเพิ่มเติมในการรับยา (ถ้ามี)</span><textarea class="in" rows="2" style="height:auto;padding:10px 12px" placeholder="เช่น ให้ช่วยเตรียมยาไว้ล่วงหน้า หรือฝากญาติเข้ารับแทน"></textarea></label>
+          <button onClick="{{ fillPickup }}" style="align-self:flex-start;background:none;border:0;color:#1d5fd6;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:4px 0">ใช้เวลาตัวอย่าง (เดโม)</button>
+        </section>
+      </template>
+
+      <h2 class="h">รายการยา</h2>
+      <section class="card">
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:10px;background:#f1f4f9;display:flex;align-items:center;justify-content:center;color:#5b6577">℞</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13px">Paracetamol 500 mg</b><span style="font-size:11px;color:#5b6577">1 แผง × ฿15.00</span></span><b>฿15.00</b></div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:10px;background:#f1f4f9;display:flex;align-items:center;justify-content:center;color:#5b6577">℞</span><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:13px">ยาอมบรรเทาอาการเจ็บคอ</b><span style="font-size:11px;color:#5b6577">1 กล่อง × ฿45.00</span></span><b>฿45.00</b></div>
+      </section>
+      <h2 class="h">สรุปคำสั่งซื้อ</h2>
+      <section class="card">
+        <div class="ln"><span>ราคารวม (2 รายการ)</span><b style="color:#111827">฿60.00</b></div>
+        <div class="ln"><span>ค่าจัดส่ง</span><span>{{ feeText }}</span></div>
+        <b style="font-size:14px;margin-top:6px">วิธีชำระเงิน</b>
+        <div style="border:1px solid #c9d2e0;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600"><span style="background:#0b2a7a;color:#fff;font-size:10px;padding:3px 6px;border-radius:4px">QR</span>QR พร้อมเพย์</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e3e8f0;padding-top:10px"><b style="font-size:15px">ยอดรวมทั้งหมด</b><b style="font-size:24px;color:#15803d">{{ totalText }}</b></div>
+        <template data-sc="if" value="{{ riderErr }}" hint-placeholder-val="{{ true }}"><div class="err"><span>ไม่พบเรทค่าจัดส่งสำหรับช่วงเวลา 14:07 น.</span><button onClick="{{ recheck }}" style="align-self:flex-end;height:30px;padding:0 12px;border-radius:999px;border:1px solid #be123c;background:#fff;color:#be123c;font:inherit;font-size:11px;font-weight:700;cursor:pointer">ตรวจสอบอีกครั้ง</button><span>จัดส่งถึงบ้านรายการนี้ยังไปต่อไม่ได้ — เลือก “รับที่ร้าน” ด้านบนเพื่อสั่งซื้อต่อได้เลย</span></div></template>
+      </section>
+    </div>
+    <div style="padding:12px;background:#fff;border-top:1px solid #e3e8f0"><button class="{{ goCls }}" onClick="{{ toQr }}" aria-disabled="{{ blocked }}">ดำเนินการสั่งสินค้า</button></div>
+  </template>
+
+  <template data-sc="if" value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:12px;align-items:center">
+      <section class="card" style="align-items:center;width:100%;box-sizing:border-box">
+        <span style="font-size:13px;color:#5b6577">สแกนด้วยแอปธนาคาร · QR พร้อมเพย์</span>
+        <div role="img" aria-label="QR Code สำหรับชำระเงิน" style="width:200px;height:200px;padding:10px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;display:grid;grid-template-columns:repeat(21,minmax(0,1fr));box-sizing:border-box"><template data-sc="for" list="{{ qr }}" as="c" hint-placeholder-count="441"><span style="background:{{ c.bg }}"></span></template></div>
+        <b style="font-size:26px;color:#0b2a7a">{{ totalText }}</b>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5b6577">#payment_wellnext_000042</span>
+      </section>
+      <button class="btn bp" onClick="{{ toPaid }}">ตรวจสอบการชำระเงิน</button>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{ isPaid }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;padding:40px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+      <span style="width:88px;height:88px;border-radius:999px;background:#e9f9ef;color:#15803d;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">✓</span>
+      <h1 style="margin:0;font-size:20px">ชำระเงินสำเร็จ</h1>
+      <span style="font-size:13px;color:#5b6577">{{ paidNote }}</span>
+      <span style="flex:1"></span>
+      <a class="btn bp" href="P08-OrderTracking.dc.html">ติดตามคำสั่งซื้อ</a>
+      <a class="btn bs" href="P06-ConsultChat.dc.html">กลับไปแชท</a>
+    </div>
+  </template>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 'form', m: 'delivery', rider: false, pk: false }; }
+renderVals() {
+const st = this.state, del = st.m === 'delivery';
+const fee = del ? (st.rider ? 40 : null) : 0, total = 60 + (fee || 0);
+const blocked = del ? !st.rider : !st.pk;
+const qr = [];
+for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; let on; if (f(0,0) || f(14,0) || f(0,14)) { const lx = x % 14 === x ? x : x - 14, ly = y >= 14 ? y - 14 : y; on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4); } else on = ((x * 7 + y * 13 + x * y) % 5) < 2; qr.push({ bg: on ? '#111827' : '#fff' }); }
+const M = [{ id: 'delivery', ic: 'ส่ง', label: 'จัดส่งถึงบ้าน', desc: 'ค่าจัดส่ง: ' + (st.rider ? '฿40.00' : 'ยังคำนวณไม่ได้') }, { id: 'pickup', ic: 'ร้าน', label: 'รับที่ร้าน', desc: 'รับสินค้าเองที่ร้าน' }];
+return {
+  isForm: st.step === 'form', isQr: st.step === 'qr', isPaid: st.step === 'paid', isDelivery: del, isPickup: !del,
+  methods: M.map(m => ({ ...m, on: st.m === m.id, cls: st.m === m.id ? 'opt optOn' : 'opt', ring: st.m === m.id ? '#1d5fd6' : '#c9d2e0', fill: st.m === m.id ? '#1d5fd6' : 'transparent', pick: () => this.setState({ m: m.id }) })),
+  riderErr: del && !st.rider, riderOk: del && st.rider,
+  riderText: st.rider ? 'ตรวจสอบสิทธิ์สำเร็จ' : 'ตรวจสอบสิทธิ์ไม่สำเร็จ', riderBg: st.rider ? '#e9f9ef' : '#fff0f2', riderFg: st.rider ? '#15803d' : '#be123c',
+  recheck: () => this.setState({ rider: true }),
+  pkCls: st.pk ? 'in' : 'in inErr', pkMissing: !st.pk, pkDate: st.pk ? '2026-12-02' : '', pkFrom: st.pk ? '16:00' : '', pkTo: st.pk ? '17:00' : '',
+  fillPickup: () => this.setState({ pk: true }),
+  feeText: fee === null ? 'ยังคำนวณไม่ได้' : fee ? '฿' + fee.toFixed(2) : 'ไม่มีค่าจัดส่ง', totalText: '฿' + total.toFixed(2),
+  blocked: blocked ? 'true' : 'false', goCls: blocked ? 'btn bdis' : 'btn bp',
+  toQr: () => { if (!blocked) this.setState({ step: 'qr' }); }, toPaid: () => this.setState({ step: 'paid' }),
+  paidNote: del ? 'ร้านกำลังเตรียมยา และจะเรียกไรเดอร์มารับยาให้คุณ' : 'นัดรับยาที่ร้าน 02/12/2026 เวลา 16:00 – 17:00 น.',
+  qr
+};
+}
+}
+</script>
+</body>
+</html>
