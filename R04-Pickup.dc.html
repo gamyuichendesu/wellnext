@@ -67,7 +67,7 @@ td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:
 </div></template></div>
 <span class="badge" style="background:#f1f4f9;color:#111827;height:30px">คิว 0</span>
 <span style="flex:1"></span>
-<a href="R01-Login.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:999px;padding:4px 14px 4px 4px;text-decoration:none;color:#111827"><span style="width:32px;height:32px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">จน</span><span style="display:flex;flex-direction:column;line-height:16px"><b style="font-size:13px">จุฑามาศ นิ่มคำ</b><span style="font-size:11px;color:#5b6577">ผู้ดูแลร้านยา</span></span> ▾</a>
+<a href="R01-Login.dc.html" style="display:flex;align-items:center;gap:10px;border:1px solid #e3e8f0;border-radius:999px;padding:4px 14px 4px 4px;text-decoration:none;color:#111827"><span style="width:32px;height:32px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">ธว</span><span style="display:flex;flex-direction:column;line-height:16px"><b style="font-size:13px">ธนพร วงศ์ใหญ่</b><span style="font-size:11px;color:#5b6577">ผู้ดูแลร้านยา</span></span> ▾</a>
 </header>
 <main style="flex:1;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1 style="margin:0;font-size:26px">รับยาที่ร้าน</h1><span style="font-size:13px;color:#5b6577">คิวนัดหมายของลูกค้าที่เลือกเข้ารับยาที่ร้าน เรียงตามเวลานัดที่ใกล้ที่สุด</span></div><div style="display:flex;gap:10px;align-items:center;font-size:12px;color:#5b6577">อัปเดตล่าสุด 23:11 น.<button class="btn bs">↻ รีเฟรช</button></div></div>
@@ -107,8 +107,8 @@ class Component extends DCLogic {
 statusVals(){ const s = this.state.status || 'ready'; return { statusOpen: !!this.state.sOpen, statusLabel: { ready: 'ออนไลน์', brk: 'พักเบรก', closed: 'ปิดร้านชั่วคราว' }[s], toggleStatus: () => this.setState({ sOpen: !this.state.sOpen }), setReady: () => this.setState({ status: 'ready', sOpen: false }), setBreak: () => this.setState({ status: 'brk', sOpen: false }), setClosed: () => this.setState({ status: 'closed', sOpen: false }) }; }
 
 constructor(p){ super(p); this.state = { f: 'all', rows: [
-  { id: 1, ini: 'ปจ', name: 'ปิ่นตะวัน จันทวงศ์', when: '02/12/2026 11:00 - 20:00 น.', tel: '087-678-8567', n: 3, total: '฿1,533.00', st: 'wait', prep: true, memo: 'ฝากคุณกิตติเข้ารับยา', items: 'Cetirizine 10 mg ×1 แผง, ผงเกลือแร่ ORS ×6 ซอง +1 รายการ', today: true },
-  { id: 2, ini: 'ลต', name: 'ลักษณา ติตนา', when: '02/12/2026 15:40 - 15:41 น.', tel: '092-250-8561', n: 1, total: '฿84.00', st: 'late', prep: false, memo: '', items: 'ยาน้ำแก้ไอ 240 มล. ×2 ขวด', today: true },
+  { id: 1, ini: 'ชส', name: 'ชยพล แสงอรุณ', when: '02/12/2026 11:00 - 20:00 น.', tel: '084-221-6093', n: 3, total: '฿412.00', st: 'wait', prep: true, memo: 'ให้ญาติเข้ารับแทน', items: 'Cetirizine 10 mg ×1 แผง, ผงเกลือแร่ ORS ×6 ซอง +1 รายการ', today: true },
+  { id: 2, ini: 'นบ', name: 'นันทิชา บุญเรือง', when: '02/12/2026 14:00 - 15:00 น.', tel: '097-310-4482', n: 1, total: '฿96.00', st: 'late', prep: false, memo: '', items: 'ยาน้ำแก้ไอ 240 มล. ×2 ขวด', today: true },
   { id: 3, ini: 'ธก', name: 'ธนา กิจเจริญ', when: '01/12/2026 16:00 - 17:00 น.', tel: '089-447-1120', n: 2, total: '฿215.00', st: 'done', prep: true, memo: '', items: 'Omeprazole 20 mg ×1 แผง +1 รายการ', today: false, doneAt: 'รับเมื่อ 01/12/2026 16:22 น.' },
   { id: 4, ini: 'ศม', name: 'ศิริพร มณีรัตน์', when: '28/11/2026 17:00 - 18:00 น.', tel: '095-551-2290', n: 1, total: '฿56.00', st: 'noshow', prep: true, memo: '', items: 'Loperamide 2 mg ×1 แผง', today: false }
 ] }; }

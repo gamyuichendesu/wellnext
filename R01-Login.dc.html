@@ -72,7 +72,7 @@ td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:
 <div style="min-height:100vh;background:linear-gradient(160deg,#8fdcc0 0 55%,#fff 55%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px 20px;box-sizing:border-box;text-align:center">
   <b style="font-size:16px">ยืนยันตัวตนด้วย OTP</b>
   <b style="font-size:14px">เราได้ส่งรหัส OTP ไปที่ Line OA หมอพร้อม และแอปพลิเคชันหมอพร้อม</b>
-  <span style="font-size:13px">กรุณาตรวจสอบข้อความแจ้งเตือนของท่าน แล้วนำรหัส OTP มาใส่ที่นี่</span><span style="font-size:12px;color:#5b6577">Ref: riquN</span>
+  <span style="font-size:13px">กรุณาตรวจสอบข้อความแจ้งเตือนของท่าน แล้วนำรหัส OTP มาใส่ที่นี่</span><span style="font-size:12px;color:#5b6577">Ref: tA3vX</span>
   <div style="display:flex;gap:8px"><input class="in" aria-label="OTP 1" style="width:40px;height:46px;text-align:center"><input class="in" aria-label="OTP 2" style="width:40px"><input class="in" aria-label="OTP 3" style="width:40px"><input class="in" aria-label="OTP 4" style="width:40px"><input class="in" aria-label="OTP 5" style="width:40px"><input class="in" aria-label="OTP 6" style="width:40px"></div>
   <span style="font-size:13px"><b style="color:#be123c">*</b> ได้รับรหัส OTP หรือไม่ ?<br>ขอรหัสใหม่ในอีก {{ sec }}</span><span style="font-size:12px">หรือ</span>
   <button onClick="{{ toWelcome }}" style="background:none;border:0;color:#15803d;font:inherit;font-weight:700;cursor:pointer;min-height:40px">ออกจากระบบ</button>
@@ -99,7 +99,7 @@ td{font-size:13px;padding:12px 14px;border-top:1px solid #e3e8f0;vertical-align:
     </div>
     <div style="flex:1.3 1 460px;background:#41546f;color:#fff;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1 style="margin:0;font-size:22px">ยินดีต้อนรับ</h1><span style="font-size:13px;opacity:.85">กรุณาเลือกร้านยาที่คุณต้องการเข้าใช้งาน</span></div><button onClick="{{ toWelcome }}" class="btn" style="background:#fff;color:#111827;border-radius:999px;min-height:36px">ออกจากระบบ</button></div>
-      <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25)"><span style="width:40px;height:40px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span><b>จุฑามาศ นิ่มคำ</b></div>
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25)"><span style="width:40px;height:40px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-weight:700;display:flex;align-items:center;justify-content:center">ธว</span><b>ธนพร วงศ์ใหญ่</b></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist"><template data-sc="for" list="{{ roles }}" as="r" hint-placeholder-count="4"><button role="tab" aria-selected="{{ r.on }}" onClick="{{ r.pick }}" style="height:34px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}<template data-sc="if" value="{{ r.hasN }}" hint-placeholder-val="{{ false }}"> <span style="background:#fff;color:#1d5fd6;border-radius:999px;padding:1px 7px;margin-left:4px">{{ r.n }}</span></template></button></template></div>
       <template data-sc="if" value="{{ isReq }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;color:#111827;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
@@ -132,12 +132,12 @@ componentDidMount(){ this.t = setInterval(() => { if (this.state.s === 'otp' && 
 componentWillUnmount(){ clearInterval(this.t); }
 renderVals() {
 const st = this.state, go = (s) => () => this.setState({ s, sec: 179 });
-const S = { ADMIN: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569'],['สุขใจฟาร์มาซี สาขาเสนานิคม','กท 243/2565'],['สุขใจฟาร์มาซี สาขารัชดา','กท 312/2562'],['สุขใจฟาร์มาซี สาขาบางนา','กท 306/2566']], PHARMACIST: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569']], ASSISTANT: [] };
+const S = { ADMIN: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569'],['สุขใจฟาร์มาซี สาขาเสนานิคม','กท 254/2566'],['สุขใจฟาร์มาซี สาขารัชดา','กท 307/2565'],['สุขใจฟาร์มาซี สาขาบางนา','กท 118/2567']], PHARMACIST: [['สุขใจฟาร์มาซี สาขาลาดพร้าว 71','กท 1/2569']], ASSISTANT: [] };
 const list = S[st.role] || [];
 return {
   isWelcome: st.s === 'welcome', isPid: st.s === 'pid', isOtp: st.s === 'otp', isLoading: st.s === 'loading', isSelect: st.s === 'select',
   toWelcome: go('welcome'), toPid: go('pid'), toOtp: go('otp'), toLoading: go('loading'), toSelect: go('select'), sec: st.sec,
-  roles: [['ADMIN',29],['PHARMACIST',0],['ASSISTANT',0],['คำขอสิทธิ์เข้าใช้งาน',0]].map(([r, n]) => ({ label: r, n, hasN: n > 0, on: st.role === r, bg: st.role === r ? '#1d5fd6' : '#fff', fg: st.role === r ? '#fff' : '#111827', pick: () => this.setState({ role: r }) })),
+  roles: [['ADMIN',4],['PHARMACIST',0],['ASSISTANT',0],['คำขอสิทธิ์เข้าใช้งาน',0]].map(([r, n]) => ({ label: r, n, hasN: n > 0, on: st.role === r, bg: st.role === r ? '#1d5fd6' : '#fff', fg: st.role === r ? '#fff' : '#111827', pick: () => this.setState({ role: r }) })),
   isReq: st.role === 'คำขอสิทธิ์เข้าใช้งาน', isStores: st.role !== 'คำขอสิทธิ์เข้าใช้งาน',
   stores: list.map(([name, lic]) => ({ name, lic, role: st.role === 'ADMIN' ? 'ผู้ดูแลร้านยา' : st.role })), noStore: list.length === 0 && st.role !== 'คำขอสิทธิ์เข้าใช้งาน',
   showNew: st.nw, toggleNew: () => this.setState({ nw: !st.nw })

@@ -37,24 +37,24 @@ a{color:#1d5fd6}
 
     <template data-sc="if" value="{{ isInfo }}" hint-placeholder-val="{{ true }}">
       <section class="card" style="gap:4px">
-        <span style="width:72px;height:72px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">จน</span>
-        <b style="font-size:17px;margin-top:6px">จุฑามาศ นิ่มคำ</b><span style="font-size:12px;color:#1d5fd6;font-weight:600">ผู้ใช้งานทั่วไป</span>
-        <span style="font-size:12px;color:#5b6577">อายุ 30 ปี · เพศ: หญิง · เบอร์โทร: 095-360-5926</span>
+        <span style="width:72px;height:72px;border-radius:999px;background:#eaf1ff;color:#0b2a7a;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center">ปศ</span>
+        <b style="font-size:17px;margin-top:6px">ปวีณา ศรีสุข</b><span style="font-size:12px;color:#1d5fd6;font-weight:600">ผู้ใช้งานทั่วไป</span>
+        <span style="font-size:12px;color:#5b6577">อายุ 34 ปี · เพศ: หญิง · เบอร์โทร: 089-412-7730</span>
       </section>
       <section class="card">
         <b style="font-size:14px">ข้อมูลส่วนตัว</b>
         <label class="f"><span class="lb">คำนำหน้า *</span><select class="in"><option>นางสาว</option><option>นาย</option><option>นาง</option></select></label>
-        <label class="f"><span class="lb">ชื่อ *</span><input class="in" value="จุฑามาศ"></label>
-        <label class="f"><span class="lb">นามสกุล *</span><input class="in" value="นิ่มคำ"></label>
-        <label class="f"><span class="lb">เลขบัตรประชาชน</span><input class="in" value="1-6403-XXXXX-XX-8" disabled style="background:#f1f4f9;color:#5b6577"><span style="font-size:11px;color:#5b6577">ยืนยันตัวตนแล้ว แก้ไขไม่ได้</span></label>
+        <label class="f"><span class="lb">ชื่อ *</span><input class="in" value="ปวีณา"></label>
+        <label class="f"><span class="lb">นามสกุล *</span><input class="in" value="ศรีสุข"></label>
+        <label class="f"><span class="lb">เลขบัตรประชาชน</span><input class="in" value="1-1037-XXXXX-XX-4" disabled style="background:#f1f4f9;color:#5b6577"><span style="font-size:11px;color:#5b6577">ยืนยันตัวตนแล้ว แก้ไขไม่ได้</span></label>
       </section>
       <section class="card">
         <b style="font-size:14px">ข้อมูลสุขภาพ</b>
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f"><span class="lb">น้ำหนัก (กก.)</span><input class="in" value="70.0"></label><label class="f"><span class="lb">ส่วนสูง (ซม.)</span><input class="in" value="158.0"></label></div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="f"><span class="lb">น้ำหนัก (กก.)</span><input class="in" value="56.0"></label><label class="f"><span class="lb">ส่วนสูง (ซม.)</span><input class="in" value="162.0"></label></div>
         <div class="f"><span class="lb">โรคประจำตัว</span><template data-sc="for" list="{{ dz }}" as="o" hint-placeholder-count="2"><button class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></template></div>
         <div class="f"><span class="lb">ประวัติการแพ้ยา</span><template data-sc="for" list="{{ al }}" as="o" hint-placeholder-count="2"><button class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></template></div>
-        <label class="f"><span class="lb">พฤติกรรมการสูบบุหรี่</span><select class="in"><option>เคยสูบบุหรี่ (ปัจจุบันเลิกแล้ว)</option><option>ไม่สูบบุหรี่</option><option>สูบบุหรี่</option></select></label>
-        <label class="f"><span class="lb">พฤติกรรมการดื่มแอลกอฮอล์</span><select class="in"><option>ดื่มแอลกอฮอล์เป็นครั้งคราว</option><option>ไม่ดื่ม</option><option>ดื่มเป็นประจำ</option></select></label>
+        <label class="f"><span class="lb">พฤติกรรมการสูบบุหรี่</span><select class="in"><option>ไม่สูบบุหรี่</option><option>เคยสูบบุหรี่ (ปัจจุบันเลิกแล้ว)</option><option>สูบบุหรี่</option></select></label>
+        <label class="f"><span class="lb">พฤติกรรมการดื่มแอลกอฮอล์</span><select class="in"><option>ไม่ดื่ม</option><option>ดื่มแอลกอฮอล์เป็นครั้งคราว</option><option>ดื่มเป็นประจำ</option></select></label>
         <button class="btn bp">บันทึกการเปลี่ยนแปลง</button>
       </section>
     </template>
@@ -63,7 +63,7 @@ a{color:#1d5fd6}
       <div style="display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px">สมุดที่อยู่สำหรับจัดส่ง</b><br><span style="font-size:12px;color:#5b6577">1 รายการ</span></span><button onClick="{{ toNew }}" style="height:38px;padding:0 14px;border-radius:999px;border:0;background:#eaf1ff;color:#0b2a7a;font:inherit;font-size:13px;font-weight:700;cursor:pointer">+ เพิ่มที่อยู่ใหม่</button></div>
       <section class="card" style="background:#f5f9ff;border-color:#c7d8f5;flex-direction:row;gap:12px">
         <span style="flex:0 0 36px;height:36px;border-radius:10px;background:#fff;color:#1d5fd6;display:flex;align-items:center;justify-content:center">⌖</span>
-        <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="display:flex;gap:6px;align-items:center"><b style="font-size:14px">OAI ชั้น 2</b><span style="height:20px;display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:#0b2a7a;color:#fff;font-size:10px;font-weight:700">จัดส่งหลัก</span></span><span style="font-size:12px;font-weight:600">ผู้รับ: จุฑามาศ นิ่มคำ | โทร: 0953605926</span><span style="font-size:12px;color:#5b6577">27/60 รีเจ้นท์โฮม ติวานนท์ ซอยติวานนท์ 4</span><span style="display:flex;gap:6px;justify-content:flex-end"><button aria-label="แก้ไขที่อยู่" style="width:36px;height:36px;border-radius:10px;border:1px solid #c9d2e0;background:#fff;cursor:pointer">✎</button><button aria-label="ลบที่อยู่" style="width:36px;height:36px;border-radius:10px;border:1px solid #fecdd3;background:#fff;color:#be123c;cursor:pointer">✕</button></span></span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="display:flex;gap:6px;align-items:center"><b style="font-size:14px">บ้านสวนสน</b><span style="height:20px;display:inline-flex;align-items:center;padding:0 8px;border-radius:999px;background:#0b2a7a;color:#fff;font-size:10px;font-weight:700">จัดส่งหลัก</span></span><span style="font-size:12px;font-weight:600">ผู้รับ: ปวีณา ศรีสุข | โทร: 0894127730</span><span style="font-size:12px;color:#5b6577">99/12 หมู่บ้านสวนสน ซอยรามคำแหง 24</span><span style="display:flex;gap:6px;justify-content:flex-end"><button aria-label="แก้ไขที่อยู่" style="width:36px;height:36px;border-radius:10px;border:1px solid #c9d2e0;background:#fff;cursor:pointer">✎</button><button aria-label="ลบที่อยู่" style="width:36px;height:36px;border-radius:10px;border:1px solid #fecdd3;background:#fff;color:#be123c;cursor:pointer">✕</button></span></span>
       </section>
       <template data-sc="if" value="{{ showNew }}" hint-placeholder-val="{{ false }}">
         <section class="card">
@@ -71,7 +71,7 @@ a{color:#1d5fd6}
           <span class="lb">ปักหมุดตำแหน่งที่อยู่ หรือสถานที่ใกล้เคียง มากที่สุด *</span>
           <input class="in" placeholder="ค้นหาสถานที่ อาคาร หรือที่อยู่">
           <div role="img" aria-label="แผนที่" style="height:150px;border-radius:12px;background:#e8eef6;position:relative;overflow:hidden"><div style="position:absolute;left:0;right:0;top:50%;height:10px;background:#fff;transform:rotate(-25deg)"></div><svg width="28" height="34" viewBox="0 0 24 28" aria-hidden="true" style="position:absolute;left:calc(50% - 14px);top:40px"><path d="M12 27s-9-8-9-15a9 9 0 0118 0c0 7-9 15-9 15z" fill="#0b2a7a"></path><circle cx="12" cy="12" r="3.5" fill="#fff"></circle></svg><span style="position:absolute;left:10px;bottom:8px;background:#111827;color:#fff;font-size:11px;border-radius:999px;padding:4px 10px">เลื่อนแผนที่ด้วยสองนิ้ว หรือกดขยายเต็มจอ</span></div>
-          <div style="border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;gap:8px"><b style="color:#15803d">✓</b><span><b>รีเจ้นท์โฮม ติวานนท์</b><br><span style="color:#5b6577">ซอยติวานนท์ 4 ตำบลตลาดขวัญ อำเภอเมืองนนทบุรี จังหวัดนนทบุรี 11000</span></span></div>
+          <div style="border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;gap:8px"><b style="color:#15803d">✓</b><span><b>หมู่บ้านสวนสน</b><br><span style="color:#5b6577">ซอยรามคำแหง 24 แขวงหัวหมาก เขตบางกะปิ กรุงเทพมหานคร 10240</span></span></div>
           <a href="#" style="font-size:12px">ที่อยู่ไม่ถูกต้อง? แจ้งให้เราแก้ไข</a>
           <label class="f"><span class="lb">ป้ายชื่อที่อยู่ (เช่น บ้าน, ออฟฟิศ, คอนโด)</span><input class="in" placeholder="ระบุป้ายชื่อที่อยู่"></label>
           <label class="f"><span class="lb">ชื่อผู้รับสินค้า *</span><select class="in"><option>คำนำหน้า</option></select></label>
